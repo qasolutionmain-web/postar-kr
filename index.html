@@ -56,7 +56,8 @@ nav a.cta{background:#fff;color:var(--deep);font-weight:700}
 .hero{background:linear-gradient(160deg,var(--navy),var(--deep) 70%);color:#fff;padding-bottom:0;overflow:hidden}
 .hero .wrap{display:grid;gap:clamp(28px,4vw,56px)}
 .hero h1{font-size:clamp(36px,5.4vw,60px);font-weight:800;line-height:1.08}
-.hero .lede{color:#c9d5f0}
+.hero .lede{color:#c9d5f0;max-width:none;text-wrap:pretty}
+.hero .lede .ln{display:block}
 .hero .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .hero .note{font-size:14px;color:#9fb0d6;margin-top:14px}
 .shot{border-radius:14px 14px 0 0;overflow:hidden;box-shadow:0 -10px 60px rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.14);border-bottom:0;background:#fff}
@@ -128,7 +129,7 @@ footer .links a{text-decoration:none;color:#dbe4f7}
     <nav aria-label="주요 메뉴">
       <a href="#who">대상</a><a href="#features">기능</a><a href="#privacy">개인정보</a><a href="#pricing">가격</a><a href="#faq">자주 묻는 질문</a>
       <a href="en.html" lang="en" hreflang="en" onclick="try{localStorage.setItem('postar-lang','en')}catch(e){}">English</a>
-      <a class="cta" href="https://apps.microsoft.com/detail/9N74F9C9SFRS">받기</a>
+      <a class="cta" href="https://apps.microsoft.com/detail/9N74F9C9SFRS">Microsoft Store에서 받기</a>
     </nav>
   </div>
 </header>
@@ -138,7 +139,7 @@ footer .links a{text-decoration:none;color:#dbe4f7}
   <div class="wrap">
     <div>
       <h1>메일은 내 PC에,<br>정리는 Postar가.</h1>
-      <p class="lede">웹메일 용량이 늘 부족하신가요? 호스팅 기업메일·학교 메일을 POP3로 받아 내 PC에 보관하는 Windows 메일 프로그램입니다. 메일은 내 컴퓨터에 쌓이고, 서버 용량은 비워 둘 수 있습니다. 답장은 대화로 묶고, 모든 메일함을 한 번에 찾고, Postar Pro에서는 긴 대화를 AI로 3줄 요약합니다.</p>
+      <p class="lede"><span class="ln">웹메일 용량이 늘 부족하신가요?</span><span class="ln">기업메일·학교 메일을 POP3로 받아 내 PC에 보관하는 Windows 메일 프로그램입니다.</span><span class="ln">메일은 내 컴퓨터에 쌓이고, 서버 용량은 비워 둘 수 있습니다.</span><span class="ln">Postar Pro에서는 긴 대화를 AI가 3줄로 요약해 줍니다.</span></p>
       <div class="acts">
         <a class="btn store" href="https://apps.microsoft.com/detail/9N74F9C9SFRS"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#f25022" d="M2 2h9.5v9.5H2z"/><path fill="#7fba00" d="M12.5 2H22v9.5h-9.5z"/><path fill="#00a4ef" d="M2 12.5h9.5V22H2z"/><path fill="#ffb900" d="M12.5 12.5H22V22h-9.5z"/></svg>Microsoft Store에서 무료로 받기</a>
         <a class="btn ghost" href="#features">기능 둘러보기</a>

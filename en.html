@@ -56,7 +56,8 @@ nav a.cta{background:#fff;color:var(--deep);font-weight:700}
 .hero{background:linear-gradient(160deg,var(--navy),var(--deep) 70%);color:#fff;padding-bottom:0;overflow:hidden}
 .hero .wrap{display:grid;gap:clamp(28px,4vw,56px)}
 .hero h1{font-size:clamp(36px,5.4vw,60px);font-weight:800;line-height:1.08}
-.hero .lede{color:#c9d5f0}
+.hero .lede{color:#c9d5f0;max-width:none;text-wrap:pretty}
+.hero .lede .ln{display:block}
 .hero .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .hero .note{font-size:14px;color:#9fb0d6;margin-top:14px}
 .shot{border-radius:14px 14px 0 0;overflow:hidden;box-shadow:0 -10px 60px rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.14);border-bottom:0;background:#fff}
@@ -128,7 +129,7 @@ footer .links a{text-decoration:none;color:#dbe4f7}
     <nav aria-label="Main menu">
       <a href="#who">Who it's for</a><a href="#features">Features</a><a href="#privacy">Privacy</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a>
       <a href="index.html?lang=ko" lang="ko" hreflang="ko">한국어</a>
-      <a class="cta" href="https://apps.microsoft.com/detail/9N74F9C9SFRS">Get</a>
+      <a class="cta" href="https://apps.microsoft.com/detail/9N74F9C9SFRS">Get it from Microsoft Store</a>
     </nav>
   </div>
 </header>
@@ -138,7 +139,7 @@ footer .links a{text-decoration:none;color:#dbe4f7}
   <div class="wrap">
     <div>
       <h1>Your mail on your PC.<br>Postar keeps it tidy.</h1>
-      <p class="lede">A Windows mail app that downloads your work or school mail over POP3 and keeps it on your own computer. Replies are grouped into conversations and one search covers every folder. With Postar Pro, long threads get a three-line AI summary.</p>
+      <p class="lede"><span class="ln">A Windows mail app that downloads your work or school mail over POP3</span><span class="ln">and keeps it on your own computer.</span><span class="ln">Replies are grouped into conversations, and one search covers every folder.</span><span class="ln">With Postar Pro, long threads get a three-line AI summary.</span></p>
       <div class="acts">
         <a class="btn store" href="https://apps.microsoft.com/detail/9N74F9C9SFRS"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#f25022" d="M2 2h9.5v9.5H2z"/><path fill="#7fba00" d="M12.5 2H22v9.5h-9.5z"/><path fill="#00a4ef" d="M2 12.5h9.5V22H2z"/><path fill="#ffb900" d="M12.5 12.5H22V22h-9.5z"/></svg>Get it free from Microsoft Store</a>
         <a class="btn ghost" href="#features">See the features</a>
