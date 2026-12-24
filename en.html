@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Postar Mail</title>
+<meta name="claude:search" content="English product page for Postar Mail, a Windows POP3 mail app that keeps mail on your own PC. It introduces features, free and Pro plans, FAQ and a Microsoft Store link, with large app screenshots on a deep navy background. A software landing page.">
+<meta name="description" content="Fast, clean POP3 mail that keeps your messages on your PC. Conversation view, search across all folders, and AI summaries with your own key (Pro). Windows 10/11 · Microsoft Store.">
+<meta property="og:title" content="Postar Mail — POP3 mail that stays on your PC">
+<meta property="og:description" content="Conversation view · search across all folders · dashboard. The app is free; AI summary and translation come with Postar Pro.">
+<meta property="og:image" content="https://www.postar.kr/og-image-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://www.postar.kr/en">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.postar.kr/og-image-en.png">
+<meta property="og:type" content="website">
+<link rel="alternate" hreflang="ko" href="https://www.postar.kr/">
+<link rel="alternate" hreflang="en" href="https://www.postar.kr/en">
+<link rel="alternate" hreflang="x-default" href="https://www.postar.kr/en">
+<link rel="icon" href="favicon.png">
+<style>
+@font-face{font-family:'Pretendard';src:url('PretendardVariable.woff2') format('woff2-variations'),url('PretendardVariable.woff2') format('woff2');font-weight:45 920;font-display:swap}
+:root{color-scheme:light dark;--navy:#1b3a7a;--deep:#0f2350;--sky:#5b93ff;--sun:#ffc53d;
+--bg:light-dark(#ffffff,#0b1530);--soft:light-dark(#f2f5fb,#111d3d);--ink:light-dark(#0f1a33,#e8edf8);--mute:light-dark(#4b5670,#a8b3cc);--line:light-dark(#dfe5f0,#24335a);--card:light-dark(#ffffff,#132147)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 'Pretendard','Malgun Gothic',system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3{line-height:1.12;margin:0;letter-spacing:-.02em}
+h2{font-size:clamp(28px,3.6vw,42px);font-weight:800}
+h3{font-size:19px;font-weight:700}
+p{margin:0}
+.band{padding-block:clamp(48px,7vw,104px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{color:var(--mute);font-size:18px;max-width:62ch;margin-top:14px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:12px;font-weight:700;text-decoration:none;font-size:16px}
+.btn:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.btn.store{background:#fff;color:var(--deep)}
+.btn.ghost{color:#fff;border:1.5px solid rgba(255,255,255,.45)}
+/* header */
+header{position:sticky;top:0;z-index:10;background:var(--deep);color:#fff;padding:0 max(5vw,16px)}
+header .wrap{display:flex;align-items:center;gap:20px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;text-decoration:none;flex:none}
+.brand img{width:34px;height:34px}
+nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto}
+nav a{flex:none;text-decoration:none;font-size:15px;padding:10px 12px;border-radius:8px;color:#cfd9f2}
+nav a:hover{background:rgba(255,255,255,.08);color:#fff}
+nav a.cta{background:#fff;color:var(--deep);font-weight:700}
+@media(max-width:720px){nav a:not(.cta){display:none}}
+/* hero */
+.hero{background:linear-gradient(160deg,var(--navy),var(--deep) 70%);color:#fff;padding-bottom:0;overflow:hidden}
+.hero .wrap{display:grid;gap:clamp(28px,4vw,56px)}
+.hero h1{font-size:clamp(36px,5.4vw,60px);font-weight:800;line-height:1.08}
+.hero .lede{color:#c9d5f0}
+.hero .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.hero .note{font-size:14px;color:#9fb0d6;margin-top:14px}
+.shot{border-radius:14px 14px 0 0;overflow:hidden;box-shadow:0 -10px 60px rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.14);border-bottom:0;background:#fff}
+.bar{display:flex;gap:7px;padding:10px 14px;background:#e9eef8}
+.bar i{width:11px;height:11px;border-radius:50%;background:#c3cce0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chips span{font-size:14px;padding:6px 12px;border-radius:99px;background:rgba(255,255,255,.1);color:#dbe4f7}
+/* features */
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:clamp(28px,4vw,56px);margin-top:44px}
+.f{display:grid;gap:14px}
+.f img{border-radius:12px;border:1px solid var(--line);box-shadow:0 12px 40px rgba(15,35,80,.10)}
+.f p{color:var(--mute)}
+.pro{display:inline-block;font-size:12px;font-weight:800;padding:2px 8px;border-radius:6px;background:var(--sun);color:#3b2a00;margin-left:8px;vertical-align:3px}
+.small{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:28px 36px;margin-top:56px;padding-top:40px;border-top:1px solid var(--line)}
+.small b{display:block;font-size:17px;margin-bottom:4px}
+.small p{color:var(--mute);font-size:15.5px}
+/* privacy band */
+.safe{background:var(--soft)}
+.safe .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:40px;align-items:center}
+.safe ul{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+.safe li{display:grid;grid-template-columns:28px 1fr;gap:12px}
+.safe li svg{width:24px;height:24px;color:var(--navy);margin-top:2px}
+:root[data-theme=dark] .safe li svg{color:var(--sky)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .safe li svg{color:var(--sky)}}
+.safe img{border-radius:12px;border:1px solid var(--line)}
+/* pricing */
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px;margin-top:40px}
+.plan{border:1px solid var(--line);border-radius:16px;padding:28px;background:var(--card);display:flex;flex-direction:column;gap:14px}
+.plan.hl{border:2px solid var(--navy);box-shadow:0 16px 48px rgba(27,58,122,.16)}
+:root[data-theme=dark] .plan.hl{border-color:var(--sky)}
+.price{font-size:38px;font-weight:800;letter-spacing:-.02em}
+.price small{font-size:16px;font-weight:600;color:var(--mute);margin-left:4px}
+.plan ul{margin:0;padding-left:18px;color:var(--mute);display:grid;gap:6px;font-size:15.5px}
+.plan .tag{font-size:13px;font-weight:700;color:var(--navy)}
+:root[data-theme=dark] .plan .tag{color:var(--sky)}
+.trial{margin-top:22px;padding:16px 20px;border-radius:12px;background:var(--soft);font-size:15.5px}
+/* faq */
+details{border-bottom:1px solid var(--line);padding:4px 0}
+summary{cursor:pointer;font-weight:700;font-size:17px;padding:16px 0;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::after{content:'+';font-size:22px;line-height:1;color:var(--mute)}
+details[open] summary::after{content:'–'}
+details p{color:var(--mute);padding-bottom:18px;max-width:75ch}
+.faq{max-width:860px;margin-top:28px}
+/* get */
+.get{background:var(--navy);color:#fff;text-align:center}
+.get .lede{color:#c9d5f0;margin-inline:auto}
+.get .acts{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:28px}
+footer{background:var(--deep);color:#a9b6d6;font-size:14px}
+footer .wrap{display:grid;gap:18px}
+footer .links{display:flex;flex-wrap:wrap;gap:8px 20px}
+footer .links a{text-decoration:none;color:#dbe4f7}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Postar Mail home"><img src="icon-256.png" width="34" height="34" alt="">Postar Mail</a>
+    <nav aria-label="Main menu">
+      <a href="#features">Features</a><a href="#privacy">Privacy</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a>
+      <a href="index.html?lang=ko" lang="ko" hreflang="ko">한국어</a>
+      <a class="cta" href="https://apps.microsoft.com/detail/9N74F9C9SFRS">Get</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="band hero">
+  <div class="wrap">
+    <div>
+      <h1>Your mail on your PC.<br>Postar keeps it tidy.</h1>
+      <p class="lede">A Windows mail app that downloads your work or school mail over POP3 and keeps it on your own computer. Replies are grouped into conversations and one search covers every folder. With Postar Pro, long threads get a three-line AI summary.</p>
+      <div class="acts">
+        <a class="btn store" href="https://apps.microsoft.com/detail/9N74F9C9SFRS"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#f25022" d="M2 2h9.5v9.5H2z"/><path fill="#7fba00" d="M12.5 2H22v9.5h-9.5z"/><path fill="#00a4ef" d="M2 12.5h9.5V22H2z"/><path fill="#ffb900" d="M12.5 12.5H22V22h-9.5z"/></svg>Get it free from Microsoft Store</a>
+        <a class="btn ghost" href="#features">See the features</a>
+      </div>
+      <p class="note">Windows 10 · 11 · Every Pro feature, AI included, free for 14 days after you install</p>
+      <div class="chips"><span>POP3 · SMTP</span><span>Conversation view</span><span>Search all folders</span><span>Outlook .pst import</span><span>Dark theme</span></div>
+    </div>
+    <div class="shot"><div class="bar"><i></i><i></i><i></i></div><img src="inbox.webp" width="1600" height="880" alt="Postar Mail inbox: folders on the left, the message list in the middle and the selected conversation on the right." fetchpriority="high"></div>
+  </div>
+</section>
+
+<section class="band" id="features">
+  <div class="wrap">
+    <h2>Dozens of emails a day, less hunting</h2>
+    <p class="lede">The simplicity of POP3 stays. We fixed the parts that actually eat your time at work.</p>
+    <p class="lede" style="font-size:15px;margin-top:8px">Screenshots show the Korean interface.</p>
+    <div class="feat">
+      <div class="f"><img src="inbox.webp" width="1600" height="880" alt="Conversation view"><h3>Conversations at a glance</h3><p>Replies are grouped into one thread with the latest three expanded. The inbox can be split into Needs reply · To me · Cc · Notifications.</p></div>
+      <div class="f"><img src="ai.webp" width="1600" height="880" alt="Mail with the AI summary card open"><h3>Long threads in three lines<span class="pro">PRO</span></h3><p>Summarize, translate between Korean and English, or ask a question with one click, and send action items straight to tasks and your calendar. AI connects with your own API key from groq.com.</p></div>
+      <div class="f"><img src="search.webp" width="1600" height="880" alt="Search results across all folders"><h3>Search every folder at once</h3><p>Find mail by sender, subject or body across all folders, with matches highlighted.</p></div>
+      <div class="f"><img src="dash.webp" width="1600" height="880" alt="Dashboard"><h3>Start with today</h3><p>Mail to check, this week's events and your to-dos on one dashboard.</p></div>
+      <div class="f"><img src="project.webp" width="1600" height="880" alt="Projects and tasks"><h3>From mail to work<span class="pro">PRO</span></h3><p>Collect tasks by project and keep track of due dates.</p></div>
+      <div class="f"><img src="calendar.webp" width="1600" height="880" alt="Weekly calendar"><h3>Your calendar in the same place<span class="pro">PRO</span></h3><p>Events and to-dos side by side in a weekly calendar, with Google and Naver Calendar sync.</p></div>
+    </div>
+    <div class="small">
+      <div><b>Import Outlook backups</b><p>Bring in Outlook .pst files as they are: up to 1,000 messages free, unlimited with Pro.</p></div>
+      <div><b>Folders and rules</b><p>Move mail into folders automatically with rules based on sender or subject.</p></div>
+      <div><b>Backup, restore, app lock</b><p>Back up all your mail to a single file and ask for a password when the app opens.</p></div>
+      <div><b>Light and dark themes</b><p>An easy-on-the-eyes dark theme and adjustable display size.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band safe" id="privacy">
+  <div class="wrap">
+    <div>
+      <h2>Your mail never leaves your computer</h2>
+      <p class="lede">The publisher runs no server behind Postar. It does not collect your mail, contacts or usage data.</p>
+      <ul style="margin-top:28px">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><p><b>Stored only on your PC</b><br>Downloaded mail and attachments stay on your computer, and your mail password is protected with Windows encryption.</p></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg><p><b>AI only when you click (Pro)</b><br>AI needs Postar Pro and your own Groq API key. Only when you press Summarize does part of that message go to the AI service you connected. Attachments are never sent, and email addresses, phone numbers and links are masked first.</p></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg><p><b>No ads, no analytics</b><br>No ads and no usage statistics. Updates come only through Microsoft Store.</p></li>
+      </ul>
+      <p style="margin-top:24px"><a href="privacy.html">Read the privacy policy (English summary included) →</a></p>
+    </div>
+    <img src="dark.webp" width="1600" height="880" alt="Postar Mail in the dark theme">
+  </div>
+</section>
+
+<section class="band" id="pricing">
+  <div class="wrap">
+    <h2>The app is free. Need more? Go Pro.</h2>
+    <p class="lede">Postar Pro is bought inside the app through Microsoft Store. Microsoft Store shows the price in your local currency.</p>
+    <div class="plans">
+      <div class="plan"><span class="tag">Free</span><div class="price">Free</div><ul><li>POP3 receive · SMTP send · reply · forward · attachments</li><li>AI shows a preview screen only (connecting AI needs Pro)</li><li>Conversation view · search all folders</li><li>Dashboard · folders · rules · flags</li><li>Outlook .pst import up to 1,000 messages</li><li>Backup · restore · app lock · dark theme</li></ul></div>
+      <div class="plan hl"><span class="tag">Postar Pro Lifetime</span><div class="price">One-time<small>₩39,400 in Korea</small></div><ul><li>Everything in Free</li><li>Connect AI: summary · Korean–English translation · questions (your Groq key)</li><li>Turn action items into tasks and events</li><li>4-level folders · unlimited rules</li><li>Projects · tasks · calendar (Google · Naver)</li><li>Multiple signatures · AI notes · unlimited .pst</li></ul></div>
+      <div class="plan"><span class="tag">Postar Pro Annual</span><div class="price">Yearly<small>₩14,900 a year in Korea</small></div><ul><li>Every Pro feature</li><li>Renews automatically each year</li><li>Cancel anytime in your Microsoft account</li></ul></div>
+    </div>
+    <p class="trial">After you install, <b>every Pro feature is free for 14 days</b>. When the trial ends you keep all free features and your mail stays where it is. AI usage is billed by Groq under its own terms; Postar charges nothing extra.</p>
+  </div>
+</section>
+
+<section class="band" id="faq" style="padding-top:0">
+  <div class="wrap">
+    <h2>Frequently asked questions</h2>
+    <div class="faq">
+      <details><summary>Which mail accounts work?</summary><p>Any account with POP3 (receive) and SMTP (send). For Gmail and major Korean providers such as Naver, Daum, Kakao and Nate, server settings fill in automatically from your address. IMAP-only and Exchange accounts are not supported.</p></details>
+      <details><summary>How do I connect Gmail?</summary><p>Turn on POP in Gmail settings → Forwarding and POP/IMAP, turn on 2-Step Verification in your Google Account, then create an app password and enter it as the password in Postar. Your normal account password will not work.</p></details>
+      <details><summary>What do I need for AI features?</summary><p>Postar Pro (or the 14-day trial) and your own API key from groq.com. The key is stored encrypted on your PC and used only when you press Summarize.</p></details>
+      <details><summary>Can I move over from Outlook?</summary><p>Import a .pst backup exported from Outlook in Settings: up to 1,000 messages free, unlimited with Pro.</p></details>
+      <details><summary>What happens when I change PCs?</summary><p>Save your mail to a file in Settings → Backup and restore it in Postar on the new PC. Pro purchases follow your Microsoft account.</p></details>
+      <details><summary>How do I cancel the annual plan?</summary><p>Cancel anytime on the Services &amp; subscriptions page of your Microsoft account. Pro keeps working until the end of the paid period.</p></details>
+      <details><summary>Is the app in English?</summary><p>Yes. The interface comes in English and Korean and follows your Windows language by default. You can switch it anytime in Settings.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="band get">
+  <div class="wrap">
+    <h2>Start free today</h2>
+    <p class="lede">Try every Pro feature free for 14 days after you install.</p>
+    <div class="acts">
+      <a class="btn store" href="https://apps.microsoft.com/detail/9N74F9C9SFRS"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#f25022" d="M2 2h9.5v9.5H2z"/><path fill="#7fba00" d="M12.5 2H22v9.5h-9.5z"/><path fill="#00a4ef" d="M2 12.5h9.5V22H2z"/><path fill="#ffb900" d="M12.5 12.5H22V22h-9.5z"/></svg>Get it from Microsoft Store</a>
+      <a class="btn ghost" href="mailto:qasolution.main@gmail.com">Contact us</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band" style="padding-block:40px">
+  <div class="wrap">
+    <div class="links"><a href="privacy.html">Privacy policy</a><a href="mailto:qasolution.main@gmail.com">Support qasolution.main@gmail.com</a><a href="https://apps.microsoft.com/detail/9N74F9C9SFRS">Microsoft Store</a><a href="index.html?lang=ko" lang="ko">한국어</a></div>
+    <p>Microsoft, Windows and Outlook are trademarks of Microsoft Corporation; Gmail and Google of Google LLC; Naver of NAVER Corp.; Groq of Groq, Inc.</p>
+    <p>ⓒ 2026 QASolution. All rights reserved.</p>
+  </div>
+</footer>
+</body>
+</html>
