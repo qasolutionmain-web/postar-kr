@@ -120,6 +120,21 @@ footer{background:var(--deep);color:#a9b6d6;font-size:14px}
 footer .wrap{display:grid;gap:18px}
 footer .links{display:flex;flex-wrap:wrap;gap:8px 20px}
 footer .links a{text-decoration:none;color:#dbe4f7}
+
+.pre{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-size:14px;font-weight:700;color:#FFD27A;background:rgba(255,210,122,.12);border:1px solid rgba(255,210,122,.35);border-radius:999px;padding:6px 14px}
+.pre i{width:8px;height:8px;border-radius:50%;background:#FFD27A;animation:pl 1.6s infinite}
+@keyframes pl{50%{opacity:.3}}
+.cd{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:12px;font-size:15px;color:#fff;background:rgba(224,72,74,.18);border:1px solid rgba(224,72,74,.5);border-radius:12px;padding:8px 14px}
+.cd b{font-variant-numeric:tabular-nums;font-size:17px;letter-spacing:.02em}
+.plan .cd{color:var(--ink);background:rgba(224,72,74,.08);margin-top:0}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.meta>*{margin-top:0}
+.dlg{position:fixed;inset:0;background:rgba(8,16,40,.6);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+.dlg.on{display:flex}
+.dlg>div{background:#fff;color:#14213D;max-width:440px;border-radius:16px;padding:26px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.dlg h4{margin:0 0 8px;font-size:20px}.dlg p{margin:0 0 18px;color:#4A587A;font-size:15.5px}
+.dlg .row{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.dlg button,.dlg a{font:inherit;font-weight:700;font-size:15px;border-radius:10px;padding:10px 16px;border:1px solid #C9D5EA;background:#fff;color:#14213D;cursor:pointer;text-decoration:none}
+.dlg a{background:#1B3A7A;color:#fff;border-color:#1B3A7A}
 </style>
 </head>
 <body>
@@ -145,6 +160,7 @@ footer .links a{text-decoration:none;color:#dbe4f7}
         <a class="btn ghost" href="#features">See the features</a>
       </div>
       <p class="note">Windows 10 · 11 · Every Pro feature, AI included, free for 14 days after you install</p>
+      <div class="meta"><div class="pre"><i></i>In Microsoft Store review · coming soon</div><div class="cd">Launch price ₩39,400 in Korea · ends in <b data-cd></b></div></div>
       <div class="chips"><span>POP3 · SMTP</span><span>Conversation view</span><span>Search all folders</span><span>Outlook .pst import</span><span>Dark theme</span><span>English · Korean interface</span></div>
     </div>
     <div class="shot"><div class="bar"><i></i><i></i><i></i></div><img src="inbox.webp" width="1600" height="880" alt="Postar Mail inbox: folders on the left, the message list in the middle and the selected conversation on the right." fetchpriority="high"></div>
@@ -215,7 +231,7 @@ footer .links a{text-decoration:none;color:#dbe4f7}
     <p class="lede">Buy once and keep using it, with no subscription required. Use your own disk instead of paying for more mailbox space. Postar Pro is bought inside the app through Microsoft Store, which shows the price in your local currency.</p>
     <div class="plans">
       <div class="plan"><span class="tag">Free</span><div class="price">Free</div><ul><li>POP3 receive · SMTP send · reply · forward · attachments</li><li>AI shows a preview screen only (connecting AI needs Pro)</li><li>Conversation view · search all folders</li><li>Dashboard · folders · rules · flags</li><li>Outlook .pst import up to 1,000 messages</li><li>Backup · restore · app lock · dark theme</li></ul></div>
-      <div class="plan hl"><span class="tag">Postar Pro Lifetime <span class="sale">Launch sale</span></span><div class="price">One-time<small><s>₩59,900</s>₩39,400 in Korea</small></div><p style="margin:-6px 0 0;font-size:14px;color:var(--mute)">Launch price until March 31, 2027, then ₩59,900 in Korea</p><ul><li>Everything in Free</li><li>Connect AI: summary · Korean–English translation · questions (your Groq key)</li><li>Turn action items into tasks and events</li><li>4-level folders · unlimited rules</li><li>Projects · tasks · calendar (Google · Naver)</li><li>Multiple signatures · AI notes · unlimited .pst</li></ul></div>
+      <div class="plan hl"><span class="tag">Postar Pro Lifetime <span class="sale">Launch sale</span></span><div class="price">One-time<small><s>₩59,900</s>₩39,400 in Korea</small></div><p style="margin:-6px 0 0;font-size:14px;color:var(--mute)">Launch price until March 31, 2027, then ₩59,900 in Korea</p><div class="cd">Sale ends in <b data-cd></b></div><ul><li>Everything in Free</li><li>Connect AI: summary · Korean–English translation · questions (your Groq key)</li><li>Turn action items into tasks and events</li><li>4-level folders · unlimited rules</li><li>Projects · tasks · calendar (Google · Naver)</li><li>Multiple signatures · AI notes · unlimited .pst</li></ul></div>
       <div class="plan"><span class="tag">Postar Pro Annual</span><div class="price">Yearly<small>₩19,900 a year in Korea</small></div><ul><li>Every Pro feature</li><li>Renews automatically each year</li><li>Cancel anytime in your Microsoft account</li></ul></div>
     </div>
     <p class="trial">After you install, <b>every Pro feature is free for 14 days</b>. When the trial ends you keep all free features and your mail stays where it is. AI usage is billed by Groq under its own terms; Postar charges nothing extra.</p>
@@ -256,5 +272,23 @@ footer .links a{text-decoration:none;color:#dbe4f7}
     <p>ⓒ 2026 QASolution. All rights reserved.</p>
   </div>
 </footer>
+<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgt"><div><h4 id="dlgt">In Microsoft Store review</h4><p>Postar Mail is being reviewed for Microsoft Store, so it may not show up in the Store yet. Once it is live, this button takes you straight to it.</p><div class="row"><button type="button">Close</button><a href="#">Open Store anyway</a></div></div></div>
+<script>{
+const PRELAUNCH=true, END=Date.UTC(2027,2,31,23,0,0);
+const T={d:n=>n+'d'};
+const pad=n=>String(n).padStart(2,'0');
+function tick(){const d=END-Date.now();const els=document.querySelectorAll('[data-cd]');
+ if(d<=0){els.forEach(e=>e.closest('.cd').remove());return}
+ const s=Math.floor(d/1000),dd=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),x=s%60;
+ els.forEach(e=>e.textContent=T.d(dd)+' '+pad(h)+':'+pad(m)+':'+pad(x))}
+tick();setInterval(tick,1000);
+if(PRELAUNCH){
+ const dlg=document.getElementById('dlg');let url='';
+ document.querySelectorAll('a[href*="apps.microsoft.com"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();url=a.href;dlg.querySelector('a').href=url;dlg.classList.add('on')}));
+ dlg.querySelector('button').onclick=()=>dlg.classList.remove('on');
+ dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.classList.remove('on')});
+ addEventListener('keydown',e=>{if(e.key==='Escape')dlg.classList.remove('on')});
+} else document.querySelectorAll('.pre').forEach(e=>e.remove());
+}</script>
 </body>
 </html>

@@ -120,6 +120,21 @@ footer{background:var(--deep);color:#a9b6d6;font-size:14px}
 footer .wrap{display:grid;gap:18px}
 footer .links{display:flex;flex-wrap:wrap;gap:8px 20px}
 footer .links a{text-decoration:none;color:#dbe4f7}
+
+.pre{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-size:14px;font-weight:700;color:#FFD27A;background:rgba(255,210,122,.12);border:1px solid rgba(255,210,122,.35);border-radius:999px;padding:6px 14px}
+.pre i{width:8px;height:8px;border-radius:50%;background:#FFD27A;animation:pl 1.6s infinite}
+@keyframes pl{50%{opacity:.3}}
+.cd{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:12px;font-size:15px;color:#fff;background:rgba(224,72,74,.18);border:1px solid rgba(224,72,74,.5);border-radius:12px;padding:8px 14px}
+.cd b{font-variant-numeric:tabular-nums;font-size:17px;letter-spacing:.02em}
+.plan .cd{color:var(--ink);background:rgba(224,72,74,.08);margin-top:0}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.meta>*{margin-top:0}
+.dlg{position:fixed;inset:0;background:rgba(8,16,40,.6);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+.dlg.on{display:flex}
+.dlg>div{background:#fff;color:#14213D;max-width:440px;border-radius:16px;padding:26px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.dlg h4{margin:0 0 8px;font-size:20px}.dlg p{margin:0 0 18px;color:#4A587A;font-size:15.5px}
+.dlg .row{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.dlg button,.dlg a{font:inherit;font-weight:700;font-size:15px;border-radius:10px;padding:10px 16px;border:1px solid #C9D5EA;background:#fff;color:#14213D;cursor:pointer;text-decoration:none}
+.dlg a{background:#1B3A7A;color:#fff;border-color:#1B3A7A}
 </style>
 </head>
 <body>
@@ -145,6 +160,7 @@ footer .links a{text-decoration:none;color:#dbe4f7}
         <a class="btn ghost" href="#features">기능 둘러보기</a>
       </div>
       <p class="note">Windows 10 · 11 · 설치 후 14일 동안 AI를 포함한 Pro 기능 전부 무료 체험</p>
+      <div class="meta"><div class="pre"><i></i>Microsoft Store 심사 중 · 곧 공개</div><div class="cd">출시 할인가 39,400원 · 종료까지 <b data-cd></b></div></div>
       <div class="chips"><span>POP3 · SMTP</span><span>대화 묶어 보기</span><span>전체 메일함 검색</span><span>Outlook .pst 가져오기</span><span>어두운 테마</span><span>한글 · English 화면 전환</span></div>
     </div>
     <div class="shot"><div class="bar"><i></i><i></i><i></i></div><img src="inbox.webp" width="1600" height="880" alt="Postar Mail 받은편지함 화면. 왼쪽에 메일함 목록, 가운데 메일 목록, 오른쪽에 선택한 메일 본문과 대화 묶음이 보입니다." fetchpriority="high"></div>
@@ -214,7 +230,7 @@ footer .links a{text-decoration:none;color:#dbe4f7}
     <p class="lede">구독 없이 한 번 사면 계속 씁니다. 웹메일 용량을 매달 늘리는 대신 내 PC 디스크를 쓰세요. Postar Pro는 앱 안에서 Microsoft Store 결제로 구매하며, 가격은 부가세 포함입니다.</p>
     <div class="plans">
       <div class="plan"><span class="tag">무료</span><div class="price">0원</div><ul><li>POP3 받기 · SMTP 보내기 · 답장 · 전달 · 첨부</li><li>AI 기능은 미리보기 화면만 (AI 연결은 Pro)</li><li>대화 묶어 보기 · 전체 메일함 검색</li><li>대시보드 · 메일함 · 자동 분류 · 플래그</li><li>Outlook .pst 가져오기 1,000통</li><li>백업 · 복원 · 앱 잠금 · 어두운 테마</li></ul></div>
-      <div class="plan hl"><span class="tag">Postar Pro 평생 <span class="sale">출시 할인</span></span><div class="price"><s>59,900원</s>39,400원<small>한 번 구매</small></div><p style="margin:-6px 0 0;font-size:14px;color:var(--mute)">2027년 3월 31일까지 출시 할인가 · 이후 59,900원</p><ul><li>무료 기능 전부</li><li>AI 연결 · 요약 · 한영 번역 · AI 질문 (내 Groq 키)</li><li>할 일 뽑기 → Task · 일정 등록</li><li>4단계 메일함 · 자동 분류 규칙 무제한</li><li>프로젝트 · Task · 캘린더 (구글 · 네이버)</li><li>서명 여러 개 · AI 메모 · .pst 무제한</li></ul></div>
+      <div class="plan hl"><span class="tag">Postar Pro 평생 <span class="sale">출시 할인</span></span><div class="price"><s>59,900원</s>39,400원<small>한 번 구매</small></div><p style="margin:-6px 0 0;font-size:14px;color:var(--mute)">2027년 3월 31일까지 출시 할인가 · 이후 59,900원</p><div class="cd">할인 종료까지 <b data-cd></b></div><ul><li>무료 기능 전부</li><li>AI 연결 · 요약 · 한영 번역 · AI 질문 (내 Groq 키)</li><li>할 일 뽑기 → Task · 일정 등록</li><li>4단계 메일함 · 자동 분류 규칙 무제한</li><li>프로젝트 · Task · 캘린더 (구글 · 네이버)</li><li>서명 여러 개 · AI 메모 · .pst 무제한</li></ul></div>
       <div class="plan"><span class="tag">Postar Pro 연간</span><div class="price">19,900원<small>/ 1년</small></div><ul><li>Pro 기능 전부</li><li>1년마다 자동 갱신</li><li>Microsoft 계정에서 언제든 해지</li></ul></div>
     </div>
     <p class="trial">설치하면 <b>14일 동안 Pro 기능을 모두 무료로</b> 써 볼 수 있습니다. 체험이 끝나도 무료 기능은 계속 쓸 수 있고, 메일은 그대로 남습니다. AI 사용 요금은 Groq의 정책을 따르며 Postar는 별도 요금을 받지 않습니다.</p>
@@ -255,5 +271,23 @@ footer .links a{text-decoration:none;color:#dbe4f7}
     <p>ⓒ 2026 QASolution. All rights reserved.</p>
   </div>
 </footer>
+<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgt"><div><h4 id="dlgt">Microsoft Store 심사 중입니다</h4><p>Postar Mail은 지금 Microsoft Store 공개 심사를 받고 있어서, Store에서 아직 보이지 않을 수 있습니다. 공개되면 이 버튼으로 바로 받을 수 있습니다.</p><div class="row"><button type="button">닫기</button><a href="#">그래도 Store 열기</a></div></div></div>
+<script>{
+const PRELAUNCH=true, END=Date.UTC(2027,2,31,23,0,0);
+const T={d:n=>n+'일'};
+const pad=n=>String(n).padStart(2,'0');
+function tick(){const d=END-Date.now();const els=document.querySelectorAll('[data-cd]');
+ if(d<=0){els.forEach(e=>e.closest('.cd').remove());return}
+ const s=Math.floor(d/1000),dd=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),x=s%60;
+ els.forEach(e=>e.textContent=T.d(dd)+' '+pad(h)+':'+pad(m)+':'+pad(x))}
+tick();setInterval(tick,1000);
+if(PRELAUNCH){
+ const dlg=document.getElementById('dlg');let url='';
+ document.querySelectorAll('a[href*="apps.microsoft.com"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();url=a.href;dlg.querySelector('a').href=url;dlg.classList.add('on')}));
+ dlg.querySelector('button').onclick=()=>dlg.classList.remove('on');
+ dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.classList.remove('on')});
+ addEventListener('keydown',e=>{if(e.key==='Escape')dlg.classList.remove('on')});
+} else document.querySelectorAll('.pre').forEach(e=>e.remove());
+}</script>
 </body>
 </html>
