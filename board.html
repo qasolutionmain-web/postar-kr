@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Postar 프로젝트 보드 (다음 업데이트 예정) — 메일로 굴러가는 팀 게시판</title>
+
+<meta name="description" content="Postar 프로젝트 보드: 글과 댓글이 메일로 오가는 팀 게시판. Postar를 쓰면 게시판처럼, 쓰지 않으면 메일로 받고 답장만 하면 됩니다. 별도 서버 없이 회사 메일로만 동작합니다.">
+<meta property="og:title" content="Postar 프로젝트 보드 — 메일로 굴러가는 팀 게시판">
+<meta property="og:description" content="글 · 댓글 · 대댓글이 메일로 오갑니다. Postar를 쓰는 사람은 게시판으로, 쓰지 않는 사람은 메일로.">
+<meta property="og:image" content="https://www.postar.kr/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://www.postar.kr/board">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.postar.kr/og-image.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.png">
+<style>
+@font-face{font-family:'Pretendard';src:url('PretendardVariable.woff2') format('woff2-variations'),url('PretendardVariable.woff2') format('woff2');font-weight:45 920;font-display:swap}
+:root{color-scheme:light dark;--navy:#1b3a7a;--deep:#0f2350;--sky:#5b93ff;--sun:#ffc53d;
+--bg:light-dark(#ffffff,#0b1530);--soft:light-dark(#f2f5fb,#111d3d);--ink:light-dark(#0f1a33,#e8edf8);--mute:light-dark(#4b5670,#a8b3cc);--line:light-dark(#dfe5f0,#24335a);--card:light-dark(#ffffff,#132147)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 'Pretendard','Malgun Gothic',system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3{line-height:1.12;margin:0;letter-spacing:-.02em}
+h2{font-size:clamp(28px,3.6vw,42px);font-weight:800}
+h3{font-size:19px;font-weight:700}
+p{margin:0}
+.band{padding-block:clamp(48px,7vw,104px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{color:var(--mute);font-size:18px;max-width:62ch;margin-top:14px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:12px;font-weight:700;text-decoration:none;font-size:16px}
+.btn:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.btn.store{background:#fff;color:var(--deep)}
+.btn.ghost{color:#fff;border:1.5px solid rgba(255,255,255,.45)}
+/* header */
+header{position:sticky;top:0;z-index:10;background:var(--deep);color:#fff;padding:0 max(5vw,16px)}
+header .wrap{display:flex;align-items:center;gap:20px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;text-decoration:none;flex:none}
+.brand img{width:34px;height:34px}
+nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto}
+nav a{flex:none;text-decoration:none;font-size:15px;padding:10px 12px;border-radius:8px;color:#cfd9f2}
+nav a:hover{background:rgba(255,255,255,.08);color:#fff}
+nav a.cta{background:#fff;color:var(--deep);font-weight:700}
+@media(max-width:720px){nav a:not(.cta){display:none}}
+/* hero */
+.hero{background:linear-gradient(160deg,var(--navy),var(--deep) 70%);color:#fff;padding-bottom:0;overflow:hidden}
+.hero .wrap{display:grid;gap:clamp(28px,4vw,56px)}
+.hero h1{font-size:clamp(36px,5.4vw,60px);font-weight:800;line-height:1.08}
+.hero .lede{color:#c9d5f0;max-width:none;text-wrap:pretty}
+.hero .lede .ln{display:block}
+.hero .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.hero .note{font-size:14px;color:#9fb0d6;margin-top:14px}
+.shot{border-radius:14px 14px 0 0;overflow:hidden;box-shadow:0 -10px 60px rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.14);border-bottom:0;background:#fff}
+.bar{display:flex;gap:7px;padding:10px 14px;background:#e9eef8}
+.bar i{width:11px;height:11px;border-radius:50%;background:#c3cce0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chips span{font-size:14px;padding:6px 12px;border-radius:99px;background:rgba(255,255,255,.1);color:#dbe4f7}
+/* trust + who */
+.trust{background:var(--deep);color:#dbe4f7;padding-block:28px}
+.trust .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:20px 32px}
+.trust b{display:block;color:#fff;font-size:17px;margin-bottom:4px}
+.trust p{font-size:14.5px;color:#aebcde}
+.who{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px;margin-top:32px}
+.who>div{border:1px solid var(--line);border-radius:16px;padding:24px;background:var(--card)}
+.who h3{margin-bottom:8px}
+.who p{color:var(--mute);font-size:15.5px}
+/* features */
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:clamp(28px,4vw,56px);margin-top:44px}
+.f{display:grid;gap:14px}
+.f img{border-radius:12px;border:1px solid var(--line);box-shadow:0 12px 40px rgba(15,35,80,.10)}
+.f p{color:var(--mute)}
+.pro{display:inline-block;font-size:12px;font-weight:800;padding:2px 8px;border-radius:6px;background:var(--sun);color:#3b2a00;margin-left:8px;vertical-align:3px}
+.small{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:28px 36px;margin-top:56px;padding-top:40px;border-top:1px solid var(--line)}
+.small b{display:block;font-size:17px;margin-bottom:4px}
+.small p{color:var(--mute);font-size:15.5px}
+/* privacy band */
+.safe{background:var(--soft)}
+.safe .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:40px;align-items:center}
+.safe ul{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+.safe li{display:grid;grid-template-columns:28px 1fr;gap:12px}
+.safe li svg{width:24px;height:24px;color:var(--navy);margin-top:2px}
+:root[data-theme=dark] .safe li svg{color:var(--sky)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .safe li svg{color:var(--sky)}}
+.safe img{border-radius:12px;border:1px solid var(--line)}
+/* pricing */
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px;margin-top:40px}
+.plan{border:1px solid var(--line);border-radius:16px;padding:28px;background:var(--card);display:flex;flex-direction:column;gap:14px}
+.plan.hl{border:2px solid var(--navy);box-shadow:0 16px 48px rgba(27,58,122,.16)}
+:root[data-theme=dark] .plan.hl{border-color:var(--sky)}
+.price{font-size:38px;font-weight:800;letter-spacing:-.02em}
+.price small{font-size:16px;font-weight:600;color:var(--mute);margin-left:4px}
+.price s{font-size:18px;font-weight:600;color:var(--mute);margin-right:8px}
+.sale{display:inline-block;font-size:12.5px;font-weight:700;color:#fff;background:#E0484A;border-radius:999px;padding:3px 10px;margin-left:8px;vertical-align:middle}
+.plan ul{margin:0;padding-left:18px;color:var(--mute);display:grid;gap:6px;font-size:15.5px}
+.plan .tag{font-size:13px;font-weight:700;color:var(--navy)}
+:root[data-theme=dark] .plan .tag{color:var(--sky)}
+.trial{margin-top:22px;padding:16px 20px;border-radius:12px;background:var(--soft);font-size:15.5px}
+/* faq */
+details{border-bottom:1px solid var(--line);padding:4px 0}
+summary{cursor:pointer;font-weight:700;font-size:17px;padding:16px 0;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::after{content:'+';font-size:22px;line-height:1;color:var(--mute)}
+details[open] summary::after{content:'–'}
+details p{color:var(--mute);padding-bottom:18px;max-width:75ch}
+.faq{max-width:860px;margin-top:28px}
+/* get */
+.get{background:var(--navy);color:#fff;text-align:center}
+.get .lede{color:#c9d5f0;margin-inline:auto}
+.get .acts{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:28px}
+footer{background:var(--deep);color:#a9b6d6;font-size:14px}
+footer .wrap{display:grid;gap:18px}
+footer .links{display:flex;flex-wrap:wrap;gap:8px 20px}
+footer .links a{text-decoration:none;color:#dbe4f7}
+
+.pre{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-size:14px;font-weight:700;color:#FFD27A;background:rgba(255,210,122,.12);border:1px solid rgba(255,210,122,.35);border-radius:999px;padding:6px 14px}
+.pre i{width:8px;height:8px;border-radius:50%;background:#FFD27A;animation:pl 1.6s infinite}
+@keyframes pl{50%{opacity:.3}}
+.cd{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:12px;font-size:15px;color:#fff;background:rgba(224,72,74,.18);border:1px solid rgba(224,72,74,.5);border-radius:12px;padding:8px 14px}
+.cd b{font-variant-numeric:tabular-nums;font-size:17px;letter-spacing:.02em}
+.plan .cd{color:var(--ink);background:rgba(224,72,74,.08);margin-top:0}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.meta>*{margin-top:0}
+.dlg{position:fixed;inset:0;background:rgba(8,16,40,.6);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+.dlg.on{display:flex}
+.dlg>div{background:#fff;color:#14213D;max-width:440px;border-radius:16px;padding:26px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.dlg h4{margin:0 0 8px;font-size:20px}.dlg p{margin:0 0 18px;color:#4A587A;font-size:15.5px}
+.dlg .row{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.dlg button,.dlg a{font:inherit;font-weight:700;font-size:15px;border-radius:10px;padding:10px 16px;border:1px solid #C9D5EA;background:#fff;color:#14213D;cursor:pointer;text-decoration:none}
+.dlg a{background:#1B3A7A;color:#fff;border-color:#1B3A7A}
+.bh{padding-block:72px 40px}.bh .ln{display:block}.bh h1{font-size:clamp(30px,4.4vw,48px);line-height:1.2;margin:10px 0 14px;letter-spacing:-.02em}
+.beta{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;padding:4px 12px;border-radius:999px;background:light-dark(#fff4d6,#3a300f);color:light-dark(#7a5300,#ffd66b);border:1px solid light-dark(#f4dc9a,#5c4a17)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:26px}
+.steps>div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}.steps b{display:block;font-size:17px;margin:6px 0}.steps i{font-style:normal;font-weight:800;color:var(--sky);font-size:14px}.steps p{margin:0;color:var(--mute);font-size:15px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:22px;margin-top:26px;align-items:start}
+.two figure{margin:0}.two img{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);box-shadow:0 10px 30px rgba(15,35,80,.10)}.two figcaption{margin-top:10px;color:var(--mute);font-size:14.5px}.two h3{margin:0 0 10px;font-size:19px}
+.fl{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px 22px;margin-top:22px;padding:0;list-style:none}.fl li{padding-left:22px;position:relative;color:var(--ink);font-size:15.5px}.fl li:before{content:"";position:absolute;left:2px;top:9px;width:8px;height:8px;border-radius:50%;background:var(--sky)}.fl li span{display:block;color:var(--mute);font-size:14px}
+.inst{background:var(--soft);border:1px solid var(--line);border-radius:18px;padding:26px;margin-top:22px}.inst ol{margin:10px 0 0;padding-left:20px;color:var(--ink)}.inst li{margin:6px 0}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Postar Mail 처음으로"><img src="icon-256.png" width="34" height="34" alt="">Postar Mail</a>
+    <nav aria-label="주요 메뉴">
+      <a href="index.html">Postar Mail</a><a href="#how">동작 방식</a><a href="#features">기능</a><a href="#install">설치 안내</a><a href="#faq">자주 묻는 질문</a>
+      <a class="cta" href="https://apps.microsoft.com/detail/9N74F9C9SFRS">Microsoft Store에서 받기</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="band bh">
+  <div class="wrap">
+    <span class="beta">다음 업데이트 예정</span>
+    <h1>메일만 있으면 되는<br>팀 게시판, 프로젝트 보드</h1>
+    <p class="lede"><span class="ln">글 · 댓글 · 대댓글이 회사 메일로 오갑니다.</span><span class="ln">Postar를 쓰는 사람은 게시판처럼 깔끔하게 보고,</span><span class="ln">쓰지 않는 사람은 평소처럼 메일로 받고 답장하면 그대로 댓글이 됩니다.</span></p>
+    <div class="shot" style="margin-top:28px"><div class="bar"><i></i><i></i><i></i></div><img src="board.webp" width="1600" height="880" alt="Postar 프로젝트 보드 화면. 왼쪽에 보드 목록, 위에 보드 이름 · 멤버 · 목표 진행 기간과 AI 요약 카드, 아래에 글 목록과 글 본문 · 댓글이 보인다"></div>
+  </div>
+</section>
+
+<section class="band" id="how">
+  <div class="wrap">
+    <h2>어떻게 동작하나요?</h2>
+    <p class="lede">별도 서버나 가입이 없습니다. 모든 글과 댓글은 지금 쓰는 회사 메일로만 전달됩니다.</p>
+    <div class="steps">
+      <div><i>1</i><b>보드를 만들고 멤버를 넣습니다</b><p>주소록에서 받는 사람 고르듯 멤버를 추가하고, 목표 진행 기간을 정합니다.</p></div>
+      <div><i>2</i><b>글을 쓰면 멤버에게 메일이 갑니다</b><p>인사말 · 서명 같은 메일 형식 없이, 게시판에 글 쓰듯 짧게 쓰면 됩니다.</p></div>
+      <div><i>3</i><b>댓글은 메일 답장으로 이어집니다</b><p>Postar 사용자는 댓글 칸에, 다른 사람은 메일에 답장만 하면 같은 글 아래 댓글로 모입니다.</p></div>
+    </div>
+    <div class="two">
+      <figure><h3>Postar를 쓰는 사람</h3><img src="board.webp" width="1600" height="880" alt="Postar에서 보이는 프로젝트 보드" loading="lazy"><figcaption>보드 메일은 받은편지함과 따로 '프로젝트 보드'에 모이고, 글 아래 댓글 · 대댓글로 정리됩니다.</figcaption></figure>
+      <figure><h3>Postar를 쓰지 않는 사람</h3><img src="board-mail.webp" width="1456" height="642" alt="일반 메일 프로그램에서 받은 프로젝트 보드 메일 예시" loading="lazy"><figcaption>보통 메일로 받습니다. 맨 위에 '프로젝트 보드란?' 안내가, 맨 아래에 답장 방법과 설치 안내가 주석처럼 붙습니다.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="features" style="padding-top:0">
+  <div class="wrap">
+    <h2>보드에서 할 수 있는 것</h2>
+    <ul class="fl">
+      <li>댓글 · 대댓글<span>메일 답장 관계로 글 아래에 나무처럼 정리됩니다</span></li>
+      <li>비밀 댓글<span>한 사람에게만 메일로 보내고, 보드에도 둘에게만 보입니다</span></li>
+      <li>파일 첨부<span>끌어다 놓기 지원 · 한 번에 합계 15MB까지</span></li>
+      <li>목표 진행 기간 · D-day<span>멤버마다 내 마감일을 따로 연장할 수 있습니다</span></li>
+      <li>플래그 우선순위<span>빨강 · 노랑 · 파랑 플래그로 내 보드 순서를 정합니다</span></li>
+      <li>반응<span>👍 ❤️ ✅ 🎉 · Postar를 쓰는 멤버끼리 보입니다</span></li>
+      <li>AI 요약<span>글 · 댓글이나 보드 전체를 결정 · 쟁점 · 할 일로 정리 (Pro, 내 AI 키)</span></li>
+      <li>날짜별 접기 · 알림 탭<span>댓글을 날짜별로 접고, 보드 알림은 따로 모아 봅니다</span></li>
+      <li>나가기 · 이전 프로젝트<span>나간 보드는 글마다 원문 → 댓글을 메일 한 통으로 묶어 보관합니다</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band" id="install" style="padding-top:0">
+  <div class="wrap">
+    <h2>설치 안내</h2>
+    <div class="inst">
+      <p style="margin:0"><b>프로젝트 보드 메일을 받으셨나요?</b> Postar가 없어도 됩니다. 받은 메일에 그대로 답장하면 댓글로 전달됩니다.</p>
+      <p style="margin:10px 0 0">게시판처럼 보고 싶다면 Postar Mail(무료 · Windows 10/11)을 설치하세요.</p>
+      <ol>
+        <li>Microsoft Store에서 <b>Postar Mail</b>을 받습니다.</li>
+        <li>회사 메일 주소와 POP3 · SMTP 설정을 넣습니다. (회사 메일 관리자에게 받은 정보)</li>
+        <li>메일을 받으면 보드 메일이 '프로젝트 보드'로 자동으로 모입니다.</li>
+      </ol>
+      <p style="margin:12px 0 0;color:var(--mute);font-size:14.5px">프로젝트 보드는 Postar Mail의 다음 업데이트에 포함될 예정입니다. 업데이트 전에는 받은 메일에 답장하는 방식으로 함께하실 수 있습니다.</p>
+      <div class="acts" style="margin-top:16px"><a class="btn store" href="https://apps.microsoft.com/detail/9N74F9C9SFRS"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#f25022" d="M2 2h9.5v9.5H2z"/><path fill="#7fba00" d="M12.5 2H22v9.5h-9.5z"/><path fill="#00a4ef" d="M2 12.5h9.5V22H2z"/><path fill="#ffb900" d="M12.5 12.5H22V22h-9.5z"/></svg>Microsoft Store에서 무료로 받기</a><a class="btn ghost" style="color:var(--ink);border-color:var(--line);background:var(--card)" href="index.html">Postar Mail 둘러보기</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="faq" style="padding-top:0">
+  <div class="wrap">
+    <h2>자주 묻는 질문</h2>
+    <details><summary>받는 사람이 Postar를 안 써도 되나요?</summary><p>네. 보통 메일로 받고, 답장하면 보낸 사람의 Postar에서 댓글로 정리됩니다. 받는 쪽에서 따로 할 일은 없습니다.</p></details>
+    <details><summary>글과 댓글은 어디에 저장되나요?</summary><p>Postar는 별도 서버를 두지 않습니다. 글과 댓글은 회사 메일 서버를 거쳐 오가고, 각자의 PC에 메일로 저장됩니다.</p></details>
+    <details><summary>비밀 댓글은 다른 멤버에게 안 보이나요?</summary><p>비밀 댓글은 정한 한 사람에게만 메일로 보냅니다. 다른 멤버에게는 메일이 가지 않습니다. 다만 일반 메일과 마찬가지로 회사 메일 서버를 거칩니다.</p></details>
+    <details><summary>보드에서 나가면 메일은 어떻게 되나요?</summary><p>나갈 때 고를 수 있습니다. 글마다 원문과 댓글을 메일 한 통으로 묶어 '이전 프로젝트' 함에 보관하거나, 관련 메일을 휴지통으로 옮길 수 있습니다. 다시 참여하면 보드로 돌아옵니다.</p></details>
+    <details><summary>메일 끝의 안내 문구를 빼고 보낼 수 있나요?</summary><p>네. 보드의 [멤버 편집]에서 '메일 맨 아래에 답장 방법 · Postar 설치 안내 주석 넣기'를 끄면 안내 없이 보냅니다.</p></details>
+  </div>
+</section>
+</main>
+
+<footer class="band" style="padding-block:40px">
+  <div class="wrap">
+    <div class="links"><a href="privacy.html">개인정보처리방침</a><a href="mailto:qasolution.main@gmail.com">고객 문의 qasolution.main@gmail.com</a><a href="https://apps.microsoft.com/detail/9N74F9C9SFRS">Microsoft Store</a><a href="en.html" lang="en" onclick="try{localStorage.setItem('postar-lang','en')}catch(e){}">English</a></div>
+    <p>Microsoft, Windows, Outlook은 Microsoft Corporation의, Gmail · Google은 Google LLC의, 네이버는 NAVER Corp.의, Groq는 Groq, Inc.의 상표입니다.</p>
+    <p>ⓒ 2026 QASolution. All rights reserved.</p>
+  </div>
+</footer>
+<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgt"><div><h4 id="dlgt">Microsoft Store 심사 중입니다</h4><p>Postar Mail은 지금 Microsoft Store 공개 심사를 받고 있어서, Store에서 아직 보이지 않을 수 있습니다. 공개되면 이 버튼으로 바로 받을 수 있습니다.</p><div class="row"><button type="button">닫기</button><a href="#">그래도 Store 열기</a></div></div></div>
+<script>{
+const PRELAUNCH=true, END=Date.UTC(2027,2,31,23,0,0);
+const T={d:n=>n+'일'};
+const pad=n=>String(n).padStart(2,'0');
+function tick(){const d=END-Date.now();const els=document.querySelectorAll('[data-cd]');
+ if(d<=0){els.forEach(e=>e.closest('.cd').remove());return}
+ const s=Math.floor(d/1000),dd=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),x=s%60;
+ els.forEach(e=>e.textContent=T.d(dd)+' '+pad(h)+':'+pad(m)+':'+pad(x))}
+tick();setInterval(tick,1000);
+if(PRELAUNCH){
+ const dlg=document.getElementById('dlg');let url='';
+ document.querySelectorAll('a[href*="apps.microsoft.com"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();url=a.href;dlg.querySelector('a').href=url;dlg.classList.add('on')}));
+ dlg.querySelector('button').onclick=()=>dlg.classList.remove('on');
+ dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.classList.remove('on')});
+ addEventListener('keydown',e=>{if(e.key==='Escape')dlg.classList.remove('on')});
+} else document.querySelectorAll('.pre').forEach(e=>e.remove());
+}</script>
+</body>
+</html>

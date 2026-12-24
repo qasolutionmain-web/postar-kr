@@ -135,6 +135,7 @@ footer .links a{text-decoration:none;color:#dbe4f7}
 .dlg .row{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
 .dlg button,.dlg a{font:inherit;font-weight:700;font-size:15px;border-radius:10px;padding:10px 16px;border:1px solid #C9D5EA;background:#fff;color:#14213D;cursor:pointer;text-decoration:none}
 .dlg a{background:#1B3A7A;color:#fff;border-color:#1B3A7A}
+.bdsec{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:center}@media(max-width:860px){.bdsec{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -142,7 +143,7 @@ footer .links a{text-decoration:none;color:#dbe4f7}
   <div class="wrap">
     <a class="brand" href="#top" aria-label="Postar Mail 처음으로"><img src="icon-256.png" width="34" height="34" alt="">Postar Mail</a>
     <nav aria-label="주요 메뉴">
-      <a href="#who">대상</a><a href="#features">기능</a><a href="#privacy">개인정보</a><a href="#pricing">가격</a><a href="#faq">자주 묻는 질문</a>
+      <a href="#who">대상</a><a href="#features">기능</a><a href="board.html">프로젝트 보드</a><a href="#privacy">개인정보</a><a href="#pricing">가격</a><a href="#faq">자주 묻는 질문</a>
       <a href="en.html" lang="en" hreflang="en" onclick="try{localStorage.setItem('postar-lang','en')}catch(e){}">English</a>
       <a class="cta" href="https://apps.microsoft.com/detail/9N74F9C9SFRS">Microsoft Store에서 받기</a>
     </nav>
@@ -204,6 +205,21 @@ footer .links a{text-decoration:none;color:#dbe4f7}
       <div><b>메일함 · 자동 분류</b><p>보낸 사람이나 제목으로 규칙을 만들어 메일을 원하는 메일함으로 자동으로 옮깁니다.</p></div>
       <div><b>백업 · 복원 · 앱 잠금</b><p>메일 데이터를 파일 하나로 백업하고, 앱을 열 때 비밀번호를 묻게 할 수 있습니다.</p></div>
       <div><b>밝은 · 어두운 테마</b><p>눈이 편한 어두운 테마와 화면 크기 조절을 지원합니다.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="board" style="padding-top:0">
+  <div class="wrap">
+    <div class="feat bdsec">
+      <div class="f" style="margin:0"><img src="board.webp" width="1600" height="880" alt="Postar 프로젝트 보드 화면" loading="lazy"></div>
+      <div>
+        <span style="display:inline-flex;font-size:13px;font-weight:700;padding:4px 12px;border-radius:999px;background:light-dark(#fff4d6,#3a300f);color:light-dark(#7a5300,#ffd66b);border:1px solid light-dark(#f4dc9a,#5c4a17)">다음 업데이트 예정</span>
+        <h2 style="margin-top:12px">메일로 굴러가는 팀 게시판, 프로젝트 보드</h2>
+        <p class="lede">글 · 댓글 · 대댓글이 회사 메일로 오갑니다. Postar를 쓰는 사람은 게시판처럼, 쓰지 않는 사람은 메일로 받고 답장만 하면 됩니다. 별도 서버나 가입이 필요 없습니다.</p>
+        <p style="color:var(--mute);font-size:14.5px;margin-top:10px">Postar Mail의 다음 업데이트에 포함될 예정입니다.</p>
+        <div class="acts" style="margin-top:16px"><a class="btn ghost" style="color:var(--ink);border-color:var(--line);background:var(--card)" href="board.html">프로젝트 보드 자세히 보기 →</a></div>
+      </div>
     </div>
   </div>
 </section>
