@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Groq 키 발급 가이드</title>
+<title>Groq 무료 API 키 연결 가이드 — Postar Mail</title>
 <meta name="claude:search" content="Postar Mail에서 AI 요약을 쓰기 위해 Groq API 키를 발급하고 연결하는 3단계 가이드. 한국어와 영어 안내가 함께 있는 짧은 도움말 페이지입니다.">
-<meta name="description" content="Postar Mail AI 기능에 쓰는 Groq API 키를 3단계로 발급하고 연결하는 방법.">
+<meta name="description" content="Postar Mail AI 기능에 쓰는 Groq 무료 API 키를 발급하고 연결하는 방법 · 무료 한도 · 문제 해결 · 데이터 보안.">
 <link rel="icon" href="favicon.png">
 <style>
 @font-face{font-family:'Pretendard';src:url('PretendardVariable.woff2') format('woff2-variations'),url('PretendardVariable.woff2') format('woff2');font-weight:45 920;font-display:swap}
@@ -117,6 +117,21 @@ footer .links a{text-decoration:none;color:#dbe4f7}
 .mock code{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:4px 8px;overflow-wrap:anywhere}
 .tip{margin-top:24px;max-width:860px;padding:16px 20px;border-radius:12px;background:var(--soft);font-size:15.5px}
 .lang{font-size:14px;margin-left:auto}
+.chips2{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chips2 span{font-size:14px;font-weight:600;padding:6px 12px;border-radius:999px;background:var(--soft);border:1px solid var(--line)}
+.box{max-width:860px;margin-top:22px;border:1px solid var(--line);border-radius:16px;padding:20px 22px;background:var(--card)}
+.box h3{margin-bottom:8px}.box p,.box li{color:var(--mute);font-size:15.5px}.box ul{margin:6px 0 0;padding-left:20px;display:grid;gap:4px}
+.opt{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:light-dark(#e7f6ec,#163322);color:light-dark(#1e7a3c,#7fd6a0);margin-left:6px;vertical-align:2px}
+.trb{width:100%;max-width:860px;border-collapse:collapse;margin-top:14px;font-size:15px}
+.trb th,.trb td{border-bottom:1px solid var(--line);padding:12px 10px;text-align:left;vertical-align:top}
+.trb th{font-size:13.5px;color:var(--mute);font-weight:700}
+.trb td:first-child{font-weight:700;width:34%}
+.trb td{color:var(--ink)}
+h2.sub{font-size:clamp(22px,2.6vw,28px);margin-top:56px}
+.soon{max-width:860px;margin-top:22px;padding:18px 22px;border-radius:16px;border:1px dashed light-dark(#e6c76a,#6b5a22);background:light-dark(#fffbea,#2a2410)}
+.soon h3{margin:0 0 8px;font-size:17px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.soon h3 span{font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:light-dark(#fff1c2,#3a300f);color:light-dark(#7a5300,#ffd66b)}
+.soon ul{margin:0;padding-left:20px;color:var(--ink);font-size:15.5px;line-height:1.8}
 </style>
 </head>
 <body>
@@ -129,34 +144,113 @@ footer .links a{text-decoration:none;color:#dbe4f7}
 <main>
 <section class="band">
   <div class="wrap">
-    <h2>Groq 키 발급 3단계</h2>
-    <p class="lede">Postar Pro의 AI 요약 · 번역은 내 Groq API 키로 연결합니다. 개발 지식 없이 몇 분이면 됩니다. Groq는 카드 등록 없이 쓸 수 있는 무료 요금제가 있고, 사용량 한도는 Groq 정책을 따릅니다.</p>
-    <div class="steps">
-      <div class="step"><div class="num">1</div><div><h3>Groq 콘솔에 가입 · 로그인</h3><p><a href="https://console.groq.com">console.groq.com</a>에 접속해 Google, GitHub 또는 이메일로 가입하고 로그인합니다. 처음 들어가면 이용 약관 동의 화면이 나옵니다.</p><div class="mock"><span>console.groq.com</span><span class="b">Sign in</span><span>Google · GitHub · Email</span></div></div></div>
-      <div class="step"><div class="num">2</div><div><h3>API 키 만들고 복사</h3><ol><li>메뉴에서 <b>API Keys</b>를 누릅니다. 바로 가기: <a href="https://console.groq.com/keys">console.groq.com/keys</a></li><li><b>Create API Key</b>를 누르고 이름(예: Postar)을 적은 뒤 <b>Submit</b>.</li><li><code>gsk_</code>로 시작하는 키가 나오면 바로 <b>복사</b>합니다. 이 창을 닫으면 다시 볼 수 없습니다.</li></ol><div class="mock"><span>API Keys</span><span class="b">Create API Key</span><code>gsk_••••••••••••</code></div></div></div>
-      <div class="step"><div class="num">3</div><div><h3>Postar에 붙여 넣기</h3><p>Postar에서 <b>설정 → AI 엔진</b>을 열고, <b>Groq</b> 칸에 복사한 키를 붙여 넣은 뒤 <b>[연결]</b>을 누릅니다. 연결되면 메일 화면의 AI 카드에서 요약 · 번역을 쓸 수 있습니다.</p><div class="mock"><span>설정 → AI 엔진</span><code>gsk_…</code><span class="b">연결</span></div></div></div>
+    <h2>Groq 무료 API 키 연결 가이드</h2>
+    <p class="lede">Postar의 AI 요약 · 한영 번역 · AI 질문은 내 Groq API 키로 연결해서 씁니다. 개발 지식은 필요 없고, 처음 한 번만 하면 됩니다. Groq는 카드를 등록하지 않아도 쓸 수 있는 무료 요금제가 있습니다.</p>
+    <div class="chips2"><span>💳 카드 등록 없이 무료</span><span>⏱ 약 5분</span><span>🔑 처음 한 번만</span><span>⭐ Postar Pro 또는 14일 체험 중</span></div>
+
+    <div class="box">
+      <h3>시작하기 전에</h3>
+      <ul>
+        <li>Postar Mail이 설치되어 있고, <b>Postar Pro</b>를 샀거나 설치 후 <b>14일 체험 기간</b>이어야 합니다. 무료판에서는 AI 예시 화면만 볼 수 있습니다.</li>
+        <li>Groq 가입에 쓸 Google 계정, GitHub 계정 또는 이메일 주소가 필요합니다.</li>
+        <li>회사 메일을 외부 AI로 보내도 되는지 회사 보안 규정을 먼저 확인해 주세요. Postar는 요약 버튼을 누른 메일만, 메일 주소 · 전화번호 · 서명 · 첨부를 뺀 내용으로 보냅니다.</li>
+      </ul>
     </div>
-    <p class="tip">키는 내 PC에 Windows 암호화로 저장되고, 요약 버튼을 누를 때만 Groq로 전송됩니다. 키가 노출됐다면 Groq 콘솔에서 지우고 새로 만들면 예전 키는 바로 막힙니다.</p>
+
+    <div class="steps">
+      <div class="step"><div class="num">1</div><div><h3>Groq 콘솔에 가입 · 로그인</h3><ol><li><a href="https://console.groq.com">console.groq.com</a>에 접속합니다.</li><li><b>Google</b>, <b>GitHub</b> 또는 <b>이메일</b>로 가입합니다. 이메일로 가입하면 받은편지함에 온 확인 링크를 눌러야 합니다.</li><li>처음 로그인하면 이용 약관 동의 화면이 나옵니다. 내용을 확인하고 동의합니다.</li></ol><div class="mock"><span>console.groq.com</span><span class="b">Sign in</span><span>Google · GitHub · Email</span></div></div></div>
+      <div class="step"><div class="num">2</div><div><h3>데이터 보관 끄기 <span class="opt">권장</span></h3><p>Groq는 기본적으로 요청 내용을 저장하지 않지만, 문제 확인 등을 위한 임시 기록까지 막으려면 데이터 보관을 0으로 설정할 수 있습니다.</p><ol><li>오른쪽 위 설정에서 <b>Data Controls</b>를 엽니다. 바로 가기: <a href="https://console.groq.com/settings/data-controls">console.groq.com/settings/data-controls</a></li><li><b>Zero Data Retention</b>을 켭니다.</li></ol><div class="mock"><span>Settings → Data Controls</span><span class="b">Zero Data Retention · On</span></div></div></div>
+      <div class="step"><div class="num">3</div><div><h3>API 키 만들고 복사</h3><ol><li>왼쪽 메뉴에서 <b>API Keys</b>를 누릅니다. 바로 가기: <a href="https://console.groq.com/keys">console.groq.com/keys</a></li><li><b>Create API Key</b>를 누르고, 알아보기 쉬운 이름(예: <code>Postar 회사PC</code>)을 적은 뒤 <b>Submit</b>을 누릅니다.</li><li><code>gsk_</code>로 시작하는 긴 키가 나오면 오른쪽 <b>복사</b> 버튼으로 복사합니다.</li><li>이 창을 닫으면 키를 <b>다시 볼 수 없습니다</b>. 잃어버렸다면 새로 하나 만들면 됩니다. 키를 메모장이나 메일에 저장해 두지 마세요.</li></ol><div class="mock"><span>API Keys</span><span class="b">Create API Key</span><code>gsk_••••••••••••••••</code><span>복사</span></div></div></div>
+      <div class="step"><div class="num">4</div><div><h3>Postar에 붙여 넣고 연결</h3><ol><li>Postar 왼쪽 위 아이콘 줄에서 <b>설정(톱니바퀴)</b>을 누르고, 왼쪽 목록에서 <b>AI 엔진</b>을 엽니다.</li><li><b>AI Engine Groq</b> 카드의 <b>Groq API 키</b> 칸에 복사한 키를 붙여 넣습니다 (<kbd>Ctrl</kbd>+<kbd>V</kbd>).</li><li><b>[연결]</b>을 누릅니다. Postar가 Groq에 짧은 확인 요청을 보내고, 성공하면 연결됨으로 바뀝니다.</li></ol><div class="mock"><span>설정 → AI 엔진 → AI Engine Groq</span><code>gsk_…</code><span class="b">연결</span></div></div></div>
+      <div class="step"><div class="num">5</div><div><h3>써 보기</h3><ol><li>아무 메일이나 엽니다. 본문 위 <b>AI 카드</b>에서 <b>요약</b> 또는 <b>번역</b>을 누릅니다.</li><li>처음 보낼 때는 무엇을 보내고 무엇을 빼는지 확인 창이 나옵니다. 확인하면 몇 초 안에 결과가 나옵니다.</li><li>결과는 <b>[메모에 저장]</b>으로 AI 메모에 남겨 둘 수 있고, 할 일은 <b>내 업무</b> · 일정으로 바로 보낼 수 있습니다.</li></ol></div></div>
+    </div>
+
+    <h2 class="sub">무료로 얼마나 쓸 수 있나요?</h2>
+    <div class="box">
+      <ul>
+        <li>무료 요금제는 <b>분당 · 하루 요청 수와 글자(토큰) 수</b>에 한도가 있습니다. 한도는 모델마다 다르고, Groq 계정(조직) 단위로 적용됩니다.</li>
+        <li>내 계정의 정확한 한도는 Groq 콘솔의 <b>Limits</b> 화면(<a href="https://console.groq.com/settings/limits">console.groq.com/settings/limits</a>)에서 볼 수 있습니다. 한도는 Groq가 정하며 바뀔 수 있습니다.</li>
+        <li>보통 메일 요약 · 번역을 하루 수십 번 쓰는 정도는 무료 한도 안에서 충분합니다. Postar는 아주 긴 메일은 앞부분만 보내서 한도를 덜 쓰게 합니다.</li>
+        <li>한도를 넘으면 Postar에 <b>"무료 사용 한도에 걸렸습니다 · 잠시 후 다시 시도하세요"</b>가 나옵니다. 1분쯤 뒤, 하루 한도라면 다음 날 다시 쓰면 됩니다. 돈이 따로 청구되지는 않습니다.</li>
+      </ul>
+    </div>
+
+    <h2 class="sub">문제 해결</h2>
+    <table class="trb">
+      <thead><tr><th>이런 메시지가 나오면</th><th>이렇게 해 보세요</th></tr></thead>
+      <tbody>
+        <tr><td>키가 올바르지 않습니다</td><td>키를 다시 복사해서 붙여 넣으세요. 앞뒤 빈칸이 들어가지 않았는지, 콘솔에서 지운 키는 아닌지 확인합니다. 그래도 안 되면 새 키를 만들어 붙여 넣습니다.</td></tr>
+        <tr><td>무료 사용 한도에 걸렸습니다</td><td>잠시(1분) 뒤 다시 시도하세요. 자주 걸리면 Groq 콘솔 Limits 화면에서 하루 한도를 확인합니다.</td></tr>
+        <tr><td>연결 시간 초과 · 서버에 연결할 수 없음</td><td>인터넷 연결을 확인하세요. 회사 네트워크에서 외부 AI 주소를 막는 경우가 있습니다. 전산 담당자에게 <code>api.groq.com</code> 접속 허용을 요청하세요.</td></tr>
+        <tr><td>AI는 Postar Pro 기능입니다</td><td>무료판에서는 AI 연결을 쓸 수 없습니다. 설정 → Postar Pro에서 체험 기간을 확인하거나 Pro를 구매하세요. 이미 샀다면 [구매 복원]을 누릅니다.</td></tr>
+        <tr><td>AI 카드가 보이지 않음</td><td>설정 → AI 엔진에서 연결됨 상태인지 확인하세요. 키를 연결한 뒤에는 메일을 다시 열면 카드가 나옵니다.</td></tr>
+      </tbody>
+    </table>
+
+    <h2 class="sub">키와 메일은 안전한가요?</h2>
+    <div class="box">
+      <ul>
+        <li><b>키 보관:</b> 키는 내 PC에만 Windows 암호화로 저장됩니다. Postar나 QASolution 서버로 보내지 않습니다.</li>
+        <li><b>보내는 내용:</b> 요약 · 번역 버튼을 누른 메일만 보냅니다. 메일 주소 · 전화번호 · 서명 · 첨부는 빼고 보내며, 메일함 전체를 자동으로 보내는 일은 없습니다.</li>
+        <li><b>Groq 쪽:</b> Groq는 기본적으로 추론 요청 내용을 저장하지 않으며, 2단계처럼 Zero Data Retention을 켤 수 있습니다. 자세한 내용은 <a href="https://console.groq.com/docs/your-data">Groq 데이터 안내</a>를 참고하세요.</li>
+        <li><b>키가 노출됐다면:</b> Groq 콘솔 API Keys에서 그 키를 지우고 새로 만들어 Postar에 다시 연결하세요. 지운 키는 바로 쓸 수 없게 됩니다.</li>
+      </ul>
+    </div>
+
+    <h2 class="sub">자주 묻는 질문</h2>
+    <div class="faq" style="margin-top:12px">
+      <details><summary>정말 무료인가요? 나중에 돈이 나가지는 않나요?</summary><p>무료 요금제는 카드를 등록하지 않고 쓸 수 있습니다. 카드를 등록해 유료 등급으로 올리지 않는 한 요금이 청구되지 않고, 한도를 넘으면 잠시 막힐 뿐입니다. Postar도 AI 사용에 따로 요금을 받지 않습니다.</p></details>
+      <details><summary>여러 PC에서 같은 키를 써도 되나요?</summary><p>됩니다. 다만 무료 한도는 계정 단위로 함께 쓰입니다. PC마다 이름을 다르게 해서 키를 따로 만들면, 한 PC를 바꿀 때 그 키만 지울 수 있어 관리하기 편합니다.</p></details>
+      <details><summary>키를 바꾸거나 연결을 끊으려면요?</summary><p>설정 → AI 엔진에서 새 키를 붙여 넣고 [연결]을 누르면 바뀝니다. 아예 쓰지 않으려면 같은 화면에서 연결을 해제하고, Groq 콘솔에서 키도 지워 두세요.</p></details>
+      <details><summary>AI 결과가 틀릴 수도 있나요?</summary><p>네. AI 요약 · 번역은 참고용입니다. 금액 · 날짜 · 계약 조건처럼 중요한 내용은 원문 메일로 꼭 확인하세요.</p></details>
+      <details><summary>Groq 말고 다른 AI도 쓸 수 있나요?</summary><p>지금은 Groq를 지원합니다. Gemini · GPT · Claude API 키 연동은 다음 업데이트에서 지원할 예정입니다. 회사 안의 AI 서버에 연결하는 사내 AI 셋업 · 연동은 기업용 엔터프라이즈로 문의해 주세요.</p></details>
+    </div>
+
+    <div class="soon">
+      <h3><span>업데이트 예정</span>더 많은 AI 연결</h3>
+      <ul>
+        <li><b>Gemini · GPT · Claude API 키 연동</b>을 지원할 예정입니다. 이미 쓰고 있는 AI 서비스의 키를 Groq처럼 붙여 넣어 쓸 수 있게 됩니다.</li>
+        <li><b>사내 AI 셋업 및 연동</b>: 메일이 회사 밖으로 나가지 않도록 회사 안의 AI 서버에 Postar를 연결하는 기업용 엔터프라이즈 서비스입니다. 도입 문의는 <a href="mailto:qasolution.main@gmail.com?subject=Postar%20%EC%82%AC%EB%82%B4%20AI%20%EC%97%94%ED%84%B0%ED%94%84%EB%9D%BC%EC%9D%B4%EC%A6%88%20%EB%AC%B8%EC%9D%98">qasolution.main@gmail.com</a>으로 보내 주세요.</li>
+      </ul>
+    </div>
   </div>
 </section>
 
-<section class="band safe" id="en" lang="en">
+<section class="band" id="en" lang="en" style="background:var(--soft)">
   <div class="wrap" style="display:block">
-    <h2>Get a Groq key in 3 steps</h2>
-    <p class="lede">AI summary and translation in Postar Pro connect with your own Groq API key. It takes a few minutes and no coding. Groq offers a free plan with no card required; usage limits follow Groq's terms.</p>
+    <h2>Connect a free Groq API key</h2>
+    <p class="lede">AI summary, Korean–English translation and AI questions in Postar use your own Groq API key. No coding, and you only do it once. Groq offers a free plan with no card required. Requires Postar Pro or the 14-day trial.</p>
     <div class="steps">
-      <div class="step"><div class="num">1</div><div><h3>Sign up or sign in</h3><p>Go to <a href="https://console.groq.com">console.groq.com</a> and sign in with Google, GitHub or email. Accept the terms on first sign-in.</p></div></div>
-      <div class="step"><div class="num">2</div><div><h3>Create and copy a key</h3><ol><li>Open <b>API Keys</b> (<a href="https://console.groq.com/keys">console.groq.com/keys</a>).</li><li>Click <b>Create API Key</b>, enter a name such as Postar, and click <b>Submit</b>.</li><li>Copy the key that starts with <code>gsk_</code> right away. It is shown only once.</li></ol></div></div>
-      <div class="step"><div class="num">3</div><div><h3>Paste it into Postar</h3><p>In Postar, open <b>Settings → AI Engine</b>, paste the key into <b>Groq</b> and click <b>Connect</b>. The AI card on each message then offers summary and translation.</p></div></div>
+      <div class="step"><div class="num">1</div><div><h3>Sign up or sign in</h3><p>Go to <a href="https://console.groq.com">console.groq.com</a> and sign in with Google, GitHub or email (email sign-ups must click the confirmation link). Accept the terms on first sign-in.</p></div></div>
+      <div class="step"><div class="num">2</div><div><h3>Turn off data retention <span class="opt">recommended</span></h3><p>Open <a href="https://console.groq.com/settings/data-controls">Settings → Data Controls</a> and turn on <b>Zero Data Retention</b>.</p></div></div>
+      <div class="step"><div class="num">3</div><div><h3>Create and copy a key</h3><ol><li>Open <a href="https://console.groq.com/keys">API Keys</a> and click <b>Create API Key</b>.</li><li>Name it (for example <code>Postar work PC</code>) and click <b>Submit</b>.</li><li>Copy the key that starts with <code>gsk_</code> right away. It is shown only once; if you lose it, just create a new one.</li></ol></div></div>
+      <div class="step"><div class="num">4</div><div><h3>Paste it into Postar</h3><p>In Postar, open <b>Settings → AI Engine</b>, paste the key into <b>AI Engine Groq</b> and click <b>Connect</b>.</p></div></div>
+      <div class="step"><div class="num">5</div><div><h3>Try it</h3><p>Open any message and press <b>Summarize</b> or <b>Translate</b> on the AI card. The first time, Postar shows what it will send and what it leaves out.</p></div></div>
     </div>
-    <p class="tip">The key is stored on your PC with Windows encryption and sent to Groq only when you press Summarize. If a key leaks, delete it in the Groq console and create a new one; the old key stops working immediately.</p>
+    <div class="box">
+      <h3>Limits and troubleshooting</h3>
+      <ul>
+        <li>The free plan limits requests and tokens per minute and per day, per model and per Groq organization. See your exact limits on the <a href="https://console.groq.com/settings/limits">Limits</a> page. Groq sets and may change them.</li>
+        <li>“Key is not valid”: copy the key again, check for spaces, or create a new key.</li>
+        <li>“Free usage limit reached”: wait a minute (or until the next day for daily limits). You are never charged unless you upgrade in Groq.</li>
+        <li>Cannot connect at work: ask IT to allow <code>api.groq.com</code>.</li>
+      </ul>
+    </div>
+    <div class="soon">
+      <h3><span>Coming soon</span>More AI connections</h3>
+      <ul>
+        <li><b>Gemini, GPT and Claude API keys</b> will be supported, so you can paste a key from the AI service you already use.</li>
+        <li><b>In-house AI setup and integration</b>: connect Postar to an AI server inside your company so mail never leaves it. Enterprise service. Contact <a href="mailto:qasolution.main@gmail.com?subject=Postar%20enterprise%20AI%20inquiry">qasolution.main@gmail.com</a>.</li>
+      </ul>
+    </div>
+    <p class="tip">The key is stored only on your PC with Windows encryption and is never sent to Postar or QASolution. Postar sends only the message you choose to summarize, without email addresses, phone numbers, signatures or attachments. If a key leaks, delete it in the Groq console and create a new one.</p>
   </div>
 </section>
 </main>
 <footer class="band" style="padding-block:40px">
   <div class="wrap">
     <div class="links"><a href="index.html?lang=ko">홈</a><a href="en.html">English home</a><a href="privacy.html">개인정보처리방침 · Privacy</a><a href="mailto:qasolution.main@gmail.com">qasolution.main@gmail.com</a></div>
-    <p>Groq는 Groq, Inc.의 상표입니다. Groq is a trademark of Groq, Inc.</p>
+    <p>Groq는 Groq, Inc.의, Gemini는 Google LLC의, GPT는 OpenAI의, Claude는 Anthropic PBC의 상표입니다. Groq is a trademark of Groq, Inc.; Gemini of Google LLC; GPT of OpenAI; Claude of Anthropic PBC.</p>
     <p>ⓒ 2026 QASolution. All rights reserved.</p>
   </div>
 </footer>
