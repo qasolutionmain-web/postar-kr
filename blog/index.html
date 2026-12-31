@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>블로그 — Postar Mail</title>
+<meta name="description" content="카페24·메일나라 같은 호스팅 메일, POP3, 무료 데스크탑 메일 프로그램, Outlook .pst 가져오기에 관한 글을 모아 둔 Postar Mail 공식 블로그입니다.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://www.postar.kr/blog/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Postar Mail">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="블로그 — Postar Mail">
+<meta property="og:description" content="카페24·메일나라 호스팅 메일, POP3, 무료 데스크탑 메일 프로그램 이야기를 모아 둔 Postar Mail 공식 블로그입니다.">
+<meta property="og:url" content="https://www.postar.kr/blog/">
+<meta property="og:image" content="https://www.postar.kr/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="블로그 — Postar Mail">
+<meta name="twitter:description" content="카페24·메일나라 호스팅 메일, POP3, 무료 데스크탑 메일 프로그램 이야기.">
+<meta name="twitter:image" content="https://www.postar.kr/og-image.png">
+<link rel="icon" href="../favicon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Blog","@id":"https://www.postar.kr/blog/#blog","name":"Postar Mail 블로그","url":"https://www.postar.kr/blog/","description":"카페24·메일나라 같은 호스팅 메일, POP3, 무료 데스크탑 메일 프로그램, Outlook .pst 가져오기에 관한 Postar Mail 공식 블로그입니다.","inLanguage":"ko","publisher":{"@type":"Organization","name":"QASolution","url":"https://www.postar.kr/","logo":{"@type":"ImageObject","url":"https://www.postar.kr/icon-256.png","width":256,"height":256}},"blogPost":[{"@type":"BlogPosting","headline":"카페24·메일나라 무료 데스크탑 POP3 메일 프로그램 추천 — Postar","url":"https://www.postar.kr/blog/cafe24-mailnara-pop3-mail-program.html","datePublished":"2026-12-31","dateModified":"2026-12-31","inLanguage":"ko","author":{"@type":"Organization","name":"Postar","url":"https://www.postar.kr/"},"image":"https://www.postar.kr/og-image.png","description":"카페24·메일나라 호스팅 메일을 POP3로 내 PC에 보관하는 무료 Windows 메일 프로그램 Postar를 소개합니다."}]}</script>
+<style>
+@font-face{font-family:'Pretendard';src:url('../PretendardVariable.woff2') format('woff2-variations'),url('../PretendardVariable.woff2') format('woff2');font-weight:45 920;font-display:swap}
+:root{color-scheme:light dark;--navy:#1b3a7a;--deep:#0f2350;--sky:#5b93ff;--sun:#ffc53d;
+--bg:light-dark(#ffffff,#0b1530);--soft:light-dark(#f2f5fb,#111d3d);--ink:light-dark(#0f1a33,#e8edf8);--mute:light-dark(#4b5670,#a8b3cc);--line:light-dark(#dfe5f0,#24335a);--card:light-dark(#ffffff,#132147);
+--link:light-dark(#1b3a7a,#8fb4ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 'Pretendard','Malgun Gothic',system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3{line-height:1.15;margin:0;letter-spacing:-.02em}
+p{margin:0}
+.band{padding-block:clamp(48px,7vw,104px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{color:var(--mute);font-size:18px;max-width:62ch;margin-top:14px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:12px;font-weight:700;text-decoration:none;font-size:16px}
+.btn:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.btn.store{background:#fff;color:var(--deep)}
+.btn.ghost{color:#fff;border:1.5px solid rgba(255,255,255,.45)}
+/* header */
+header{position:sticky;top:0;z-index:10;background:var(--deep);color:#fff;padding:0 max(5vw,16px)}
+header .wrap{display:flex;align-items:center;gap:20px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;text-decoration:none;flex:none}
+.brand img{width:34px;height:34px}
+header nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto}
+header nav a{flex:none;text-decoration:none;font-size:15px;padding:10px 12px;border-radius:8px;color:#cfd9f2}
+header nav a:hover{background:rgba(255,255,255,.08);color:#fff}
+header nav a.cta{background:#fff;color:var(--deep);font-weight:700}
+header nav a[aria-current=page]{color:#fff;background:rgba(255,255,255,.14);font-weight:700}
+@media(max-width:720px){header nav a:not(.cta){display:none}}
+@media(max-width:420px){header .wrap{gap:12px}header nav a.cta{padding:10px 9px;font-size:14px}}
+/* blog hero */
+.bhero{background:linear-gradient(160deg,var(--navy),var(--deep) 70%);color:#fff;padding:clamp(44px,6vw,84px) max(5vw,16px) clamp(40px,5vw,64px)}
+.bhero .eyebrow{display:inline-block;font-size:13.5px;font-weight:700;color:#dbe4f7;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:5px 14px}
+.bhero h1{font-size:clamp(30px,4.4vw,52px);font-weight:800;line-height:1.12;margin-top:16px}
+.bhero .lede{color:#c9d5f0}
+/* list */
+.narrow{max-width:1080px}
+.sec{font-size:clamp(21px,2.4vw,28px);font-weight:800;margin:0 0 20px}
+.post{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--card);box-shadow:0 18px 50px rgba(15,35,80,.08)}
+.post .thumb{display:block;background:#0f2350}
+.post .thumb img{width:100%;height:100%;object-fit:cover}
+.post .pbody{padding:clamp(22px,3vw,38px);display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.tags li{font-size:13px;font-weight:700;padding:4px 11px;border-radius:999px;background:var(--soft);color:var(--mute);border:1px solid var(--line)}
+.post h3{font-size:clamp(21px,2.3vw,28px);font-weight:800;line-height:1.32}
+.post h3 a{text-decoration:none}
+.post h3 a:hover{color:var(--link);text-decoration:underline;text-underline-offset:4px}
+.excerpt{color:var(--mute);font-size:16px;line-height:1.7}
+.pmeta{font-size:14px;color:var(--mute);display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:auto;padding-top:4px}
+.more{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:10px;font-weight:700;font-size:15.5px;text-decoration:none;color:#fff;background:light-dark(#1b3a7a,#2c55a8)}
+.more:hover{background:light-dark(#142c5e,#3a64bd)}
+@media(max-width:760px){.post{grid-template-columns:1fr}.post .thumb img{aspect-ratio:3/2;height:auto;object-fit:cover}}
+/* upcoming */
+.upcoming{margin-top:clamp(44px,5vw,68px)}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px}
+.scard{border:1px solid var(--line);border-radius:16px;padding:24px;background:var(--card);display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.badge{display:inline-block;font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:999px;background:light-dark(#fff4d6,#3a300f);color:light-dark(#7a5300,#ffd66b);border:1px solid light-dark(#f4dc9a,#5c4a17)}
+.scard h3{font-size:18.5px;font-weight:700;line-height:1.4}
+.scard p{color:var(--mute);font-size:15px;line-height:1.65}
+/* get CTA */
+.get{background:var(--navy);color:#fff;text-align:center}
+.get h2{font-size:clamp(24px,3vw,36px);font-weight:800}
+.get .lede{color:#c9d5f0;margin-inline:auto}
+.get .acts{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:24px}
+/* footer */
+footer{background:var(--deep);color:#a9b6d6;font-size:14px}
+footer .wrap{display:grid;gap:18px}
+footer .links{display:flex;flex-wrap:wrap;gap:8px 20px}
+footer .links a{text-decoration:none;color:#dbe4f7}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="Postar Mail 홈으로"><img src="../icon-256.png" width="34" height="34" alt="">Postar Mail</a>
+    <nav aria-label="주요 메뉴">
+      <a href="../index.html#who">대상</a><a href="../index.html#features">기능</a><a href="../board.html">프로젝트 보드</a><a href="./" aria-current="page">블로그</a><a href="../index.html#privacy">개인정보</a><a href="../index.html#pricing">가격</a><a href="../index.html#faq">자주 묻는 질문</a>
+      <a href="../en.html" lang="en" hreflang="en" onclick="try{localStorage.setItem('postar-lang','en')}catch(e){}">English</a>
+      <a class="cta" href="https://apps.microsoft.com/detail/9N74F9C9SFRS">Microsoft Store에서 받기</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="bhero">
+  <div class="wrap narrow">
+    <span class="eyebrow">Postar Mail 블로그</span>
+    <h1>메일을 내 PC에 두는 법,<br>그리고 Postar 소식.</h1>
+    <p class="lede">카페24·메일나라 같은 호스팅 메일, POP3, 아웃룩 대체, 무료 데스크탑 메일 프로그램에 관한 글을 모아 둡니다.</p>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="latest">
+  <div class="wrap narrow">
+    <h2 class="sec" id="latest">최신 글</h2>
+    <article class="post">
+      <a class="thumb" href="cafe24-mailnara-pop3-mail-program.html" tabindex="-1" aria-hidden="true"><img src="../postar-blog1-1.png" width="1200" height="800" alt="웹메일 용량이 꽉 찼다면 돈 내기 전에 해 볼 4가지 — 메일함 사용량 97%"></a>
+      <div class="pbody">
+        <ul class="tags" aria-label="주제"><li>카페24</li><li>메일나라</li><li>POP3</li><li>무료 메일 프로그램</li></ul>
+        <h3><a href="cafe24-mailnara-pop3-mail-program.html">카페24·메일나라 무료 데스크탑 POP3 메일 프로그램 추천 — Postar</a></h3>
+        <p class="excerpt">호스팅 메일의 용량 부족, IMAP 없이 POP3만 되는 계정, 느린 웹메일 검색. 카페24·메일나라 사용자를 위해 만든 무료 Windows POP3 메일 프로그램 Postar(포스타)를 소개합니다.</p>
+        <p class="pmeta"><time datetime="2026-12-31">2026. 12. 31.</time><span>읽는 시간 약 8분</span></p>
+        <a class="more" href="cafe24-mailnara-pop3-mail-program.html">글 읽기 →</a>
+      </div>
+    </article>
+
+    <div class="upcoming">
+      <h2 class="sec" id="soon">준비 중인 글</h2>
+      <div class="sgrid">
+        <div class="scard">
+          <span class="badge">준비 중</span>
+          <h3>Outlook .pst 백업, Postar로 옮기는 방법</h3>
+          <p>오래 쓰던 Outlook의 .pst 백업 파일을 그대로 가져와 대화 묶음과 전체 메일함 검색으로 다시 찾아보는 방법을 정리합니다.</p>
+        </div>
+        <div class="scard">
+          <span class="badge">준비 중</span>
+          <h3>Groq 무료 키, 3단계로 연결하기</h3>
+          <p>AI 3줄 요약과 한영 번역은 본인 Groq API 키로 연결합니다. groq.com 가입부터 Postar에 키를 넣는 순서까지 차근차근 안내합니다.</p>
+        </div>
+        <div class="scard">
+          <span class="badge">준비 중</span>
+          <h3>프로젝트 보드 1.0.1 — 메일로 굴러가는 팀 게시판</h3>
+          <p>글·댓글·대댓글이 회사 메일로 오가는 프로젝트 보드. Postar를 쓰지 않는 팀원도 메일 답장만으로 참여하는 방법을 소개합니다.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band get">
+  <div class="wrap">
+    <h2>앱은 무료, 지금 시작해 보세요</h2>
+    <p class="lede">Windows 10 · 11. 설치 후 14일 동안 AI를 포함한 Pro 기능을 모두 무료로 써 볼 수 있습니다.</p>
+    <div class="acts">
+      <a class="btn store" href="https://apps.microsoft.com/detail/9N74F9C9SFRS"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#f25022" d="M2 2h9.5v9.5H2z"/><path fill="#7fba00" d="M12.5 2H22v9.5h-9.5z"/><path fill="#00a4ef" d="M2 12.5h9.5V22H2z"/><path fill="#ffb900" d="M12.5 12.5H22V22h-9.5z"/></svg>Microsoft Store에서 무료로 받기</a>
+      <a class="btn ghost" href="../index.html">홈페이지에서 더 보기</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band" style="padding-block:40px">
+  <div class="wrap">
+    <div class="links"><a href="../privacy.html">개인정보처리방침</a><a href="../calendar.html">캘린더 연결 안내</a><a href="../mail-backup.html">메일 보관 · 백업 안내</a><a href="../groq-key.html">Groq 키 연결 가이드</a><a href="./">블로그</a><a href="mailto:qasolution.main@gmail.com">고객 문의 qasolution.main@gmail.com</a><a href="https://apps.microsoft.com/detail/9N74F9C9SFRS">Microsoft Store</a><a href="../en.html" lang="en">English</a></div>
+    <p>Microsoft, Windows, Outlook은 Microsoft Corporation의, Gmail · Google은 Google LLC의, 네이버는 NAVER Corp.의, Groq는 Groq, Inc.의, Gemini는 Google LLC의, GPT는 OpenAI의, Claude는 Anthropic PBC의 상표입니다.</p>
+    <p>ⓒ 2026 QASolution. All rights reserved.</p>
+  </div>
+</footer>
+</body>
+</html>
