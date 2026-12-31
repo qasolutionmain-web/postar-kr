@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+# 미연결 복사용 초안 (noindex 처리된 blog1.html)
+Disallow: /blog1.html
+
+Sitemap: https://www.postar.kr/sitemap.xml
