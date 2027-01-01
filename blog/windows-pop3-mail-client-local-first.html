@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Local-first POP3 mail client for Windows — Postar</title>
+<meta name="description" content="Postar is a local-first POP3/SMTP desktop mail client for Windows 10/11: mail stays on your PC, Outlook .pst import, BYOK Groq AI (Pro) and v1.0.1 project boards. Free on the Microsoft Store.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://www.postar.kr/blog/windows-pop3-mail-client-local-first.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Postar Mail">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Local-first POP3 mail client for Windows — Postar">
+<meta property="og:description" content="A POP3/SMTP mail client for Windows that keeps mail on your PC — a New Outlook and Gmail POP import alternative with .pst import, BYOK Groq AI and v1.0.1 project boards.">
+<meta property="og:url" content="https://www.postar.kr/blog/windows-pop3-mail-client-local-first.html">
+<meta property="og:image" content="https://www.postar.kr/og-image-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="article:published_time" content="2027-01-01">
+<meta property="article:modified_time" content="2027-01-01">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Local-first POP3 mail client for Windows — Postar">
+<meta name="twitter:description" content="Mail stays on your PC: POP3/SMTP, .pst import, BYOK Groq AI (Pro) and project boards over email. Free on the Microsoft Store for Windows 10/11.">
+<meta name="twitter:image" content="https://www.postar.kr/og-image-en.png">
+<link rel="alternate" hreflang="en" href="https://www.postar.kr/blog/windows-pop3-mail-client-local-first.html">
+<link rel="icon" href="../favicon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","@id":"https://www.postar.kr/blog/windows-pop3-mail-client-local-first.html#article","headline":"Local-first POP3 mail client for Windows — Postar","description":"Postar is a local-first POP3/SMTP desktop mail client for Windows 10/11: mail stays on your PC, Outlook .pst import, BYOK Groq AI (Pro) and v1.0.1 project boards. Free on the Microsoft Store.","image":["https://www.postar.kr/og-image-en.png","https://www.postar.kr/inbox.webp"],"datePublished":"2027-01-01","dateModified":"2027-01-01","inLanguage":"en","articleSection":"Mail client","keywords":"local-first POP3 client, Windows POP3 mail client, New Outlook alternative, Gmail POP import alternative, Outlook pst import, BYOK Groq AI, project board over email, Postar","author":{"@type":"Organization","name":"Postar","url":"https://www.postar.kr/"},"publisher":{"@type":"Organization","name":"QASolution","url":"https://www.postar.kr/","logo":{"@type":"ImageObject","url":"https://www.postar.kr/icon-256.png","width":256,"height":256}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://www.postar.kr/blog/windows-pop3-mail-client-local-first.html"},"isPartOf":{"@type":"Blog","name":"Postar Mail Blog","url":"https://www.postar.kr/blog/"}}</script>
+<style>
+@font-face{font-family:'Pretendard';src:url('../PretendardVariable.woff2') format('woff2-variations'),url('../PretendardVariable.woff2') format('woff2');font-weight:45 920;font-display:swap}
+:root{color-scheme:light dark;--navy:#1b3a7a;--deep:#0f2350;--sky:#5b93ff;--sun:#ffc53d;
+--bg:light-dark(#ffffff,#0b1530);--soft:light-dark(#f2f5fb,#111d3d);--ink:light-dark(#0f1a33,#e8edf8);--mute:light-dark(#4b5670,#a8b3cc);--line:light-dark(#dfe5f0,#24335a);--card:light-dark(#ffffff,#132147);
+--link:light-dark(#1b3a7a,#8fb4ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 'Pretendard','Malgun Gothic',system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3,h4{line-height:1.15;margin:0;letter-spacing:-.02em}
+p{margin:0}
+.band{padding-block:clamp(48px,7vw,104px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:12px;font-weight:700;text-decoration:none;font-size:16px}
+.btn:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.btn.store{background:#fff;color:var(--deep)}
+.btn.ghost{color:#fff;border:1.5px solid rgba(255,255,255,.45)}
+/* site header */
+header.site{position:sticky;top:0;z-index:10;background:var(--deep);color:#fff;padding:0 max(5vw,16px)}
+header.site .wrap{display:flex;align-items:center;gap:20px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;text-decoration:none;flex:none}
+.brand img{width:34px;height:34px}
+header.site nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto}
+header.site nav a{flex:none;text-decoration:none;font-size:15px;padding:10px 12px;border-radius:8px;color:#cfd9f2}
+header.site nav a:hover{background:rgba(255,255,255,.08);color:#fff}
+header.site nav a.cta{background:#fff;color:var(--deep);font-weight:700}
+header.site nav a[aria-current=page]{color:#fff;background:rgba(255,255,255,.14);font-weight:700}
+@media(max-width:720px){header.site nav a:not(.cta){display:none}}
+@media(max-width:420px){header.site .wrap{gap:12px}header.site nav a.cta{padding:10px 9px;font-size:14px}}
+/* article hero */
+.ahero{background:linear-gradient(160deg,var(--navy),var(--deep) 70%);color:#fff;padding:clamp(26px,3.6vw,44px) max(5vw,16px) clamp(34px,4.5vw,60px)}
+.ahero .wrap{max-width:820px}
+.crumb{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:14px;color:#b9c7e8}
+.crumb a{color:#dbe4f7;text-decoration:none}
+.crumb a:hover{text-decoration:underline}
+.crumb [aria-current]{color:#9fb0d6}
+.ahero .tags{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0;padding:0;list-style:none}
+.ahero .tags li{font-size:13px;font-weight:700;padding:4px 11px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.24);color:#dbe4f7}
+.ahero h1{font-size:clamp(28px,4.1vw,46px);font-weight:800;line-height:1.24;margin-top:16px;letter-spacing:-.025em;text-wrap:balance}
+.ahero .sub{color:#c9d5f0;font-size:17px;line-height:1.65;margin-top:16px;max-width:60ch;text-wrap:pretty}
+.artmeta{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:22px;font-size:14.5px;color:#b9c7e8}
+/* prose */
+.art{padding:clamp(32px,4.5vw,56px) max(5vw,16px) clamp(36px,4.5vw,56px)}
+.art>.wrap{max-width:820px}
+.prose{font-size:17.5px;line-height:1.86}
+.prose p{margin:0 0 1.1em;text-wrap:pretty;overflow-wrap:break-word}
+.prose b,.prose strong{font-weight:700}
+.prose a{color:var(--link);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px}
+.prose a:hover{text-decoration-thickness:2.5px}
+.prose ul,.prose ol{margin:0 0 1.2em;padding-left:1.35em;display:grid;gap:.42em}
+.prose li{padding-left:.15em}
+.prose li::marker{color:light-dark(#1b3a7a,#8fb4ff)}
+.prose li>ul{margin:.45em 0 .1em;font-size:15.8px;line-height:1.7;color:var(--mute)}
+.prose li.minor{color:var(--mute);font-size:15.5px}
+.prose h2{font-size:clamp(22px,2.7vw,30px);font-weight:800;line-height:1.3;margin:2.2em 0 .7em;padding-top:1.3em;border-top:1px solid var(--line);display:flex;align-items:flex-start;gap:.55em;scroll-margin-top:84px;text-wrap:pretty}
+.prose h2 .num{flex:none;display:inline-flex;align-items:center;justify-content:center;width:1.55em;height:1.55em;border-radius:.36em;background:light-dark(#1b3a7a,#4a7de0);color:#fff;font-size:.7em;font-weight:800;margin-top:.2em;letter-spacing:0}
+.prose h3{font-size:clamp(19px,2.1vw,22px);font-weight:800;line-height:1.4;margin:1.8em 0 .55em;text-wrap:pretty}
+.prose h4{font-size:18px;font-weight:800;line-height:1.45;margin:1.9em 0 .4em;display:flex;align-items:center;gap:10px}
+.prose h4::before{content:'';flex:none;width:8px;height:8px;border-radius:50%;background:light-dark(#1b3a7a,#5b93ff)}
+.prose figure{margin:1.6em 0 1.7em}
+.prose figure img{width:100%;border-radius:14px;border:1px solid var(--line);box-shadow:0 16px 44px rgba(15,35,80,.12);background:#fff}
+.prose figcaption{margin-top:11px;font-size:14.5px;line-height:1.6;color:var(--mute);text-align:center;text-wrap:pretty}
+.prose h4+figure{margin-top:.6em}
+.prose figure.lead{margin-top:0;margin-bottom:1.7em}
+.prose .callout{margin:1.4em 0 1.5em;padding:14px 18px;border-left:4px solid light-dark(#1b3a7a,#5b93ff);background:var(--soft);border-radius:0 12px 12px 0;font-size:15.5px;line-height:1.72;color:var(--mute);text-wrap:pretty}
+.prose .callout b,.prose .callout strong{color:var(--ink)}
+.prose .fine{font-size:14.5px;line-height:1.65;color:var(--mute);margin-top:-.2em}
+/* pricing table */
+.tablewrap{margin:1.2em 0 1.3em}
+.tbl{width:100%;border-collapse:separate;border-spacing:0;font-size:15.5px;line-height:1.6;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+.tbl caption{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.tbl th,.tbl td{padding:15px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+.tbl thead th{background:var(--soft);color:var(--mute);font-size:13.5px;font-weight:700;padding-block:11px}
+.tbl tbody tr:last-child th,.tbl tbody tr:last-child td{border-bottom:0}
+.tbl tbody th{font-weight:800;white-space:nowrap;font-size:16px}
+@media(min-width:641px){.tbl td[data-label="가격"]{white-space:nowrap}}
+.tbl .hl th,.tbl .hl td{background:light-dark(#f1f5ff,#16295a)}
+.tbl .sale{display:inline-block;font-size:11.5px;font-weight:700;color:#fff;background:#E0484A;border-radius:999px;padding:2px 8px;margin-left:6px;vertical-align:2px;letter-spacing:0}
+.tbl s{color:var(--mute);font-size:13.5px;margin-right:4px}
+@media(max-width:640px){
+  .tbl{display:block;border:0;border-radius:0;background:transparent;overflow:visible}
+  .tbl thead{display:none}
+  .tbl tbody{display:grid;gap:12px}
+  .tbl tr{display:block;border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden}
+  .tbl .hl{border-color:light-dark(#1b3a7a,#4a7de0)}
+  .tbl th,.tbl td{display:block;border:0;padding:0 16px;background:transparent}
+  .tbl tbody th{padding-top:14px;font-size:17px;white-space:normal}
+  .tbl td{padding-top:8px}
+  .tbl td:last-child{padding-bottom:15px}
+  .tbl td::before{content:attr(data-label);display:block;font-size:12px;font-weight:700;color:var(--mute);letter-spacing:.02em;margin-bottom:1px}
+  .tbl .hl th,.tbl .hl td{background:light-dark(#f1f5ff,#16295a)}
+}
+/* guide cards */
+.guides{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;margin:1.2em 0 1.3em}
+.prose .guides a{display:flex;flex-direction:column;gap:5px;padding:18px 20px;border:1px solid var(--line);border-radius:14px;background:var(--card);text-decoration:none}
+.prose .guides a:hover{border-color:var(--link)}
+.guides b{font-size:16px;font-weight:700;color:var(--ink);line-height:1.45}
+.guides span{font-size:14px;color:var(--mute);line-height:1.55}
+/* end of article */
+.backrow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-top:30px;padding-top:24px;border-top:1px solid var(--line)}
+.tagl{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.tagl li{list-style:none}
+.tagl li{font-size:13px;padding:4px 11px;border-radius:999px;background:var(--soft);color:var(--mute);border:1px solid var(--line)}
+.back{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:15.5px;text-decoration:none;color:var(--link);padding:10px 18px;border:1px solid var(--line);border-radius:999px;background:var(--card);white-space:nowrap}
+.back:hover{border-color:var(--link)}
+/* CTA band */
+.cta{background:var(--navy);color:#fff;text-align:center;padding:clamp(44px,6vw,76px) max(5vw,16px)}
+.cta .wrap{max-width:760px}
+.cta h2{font-size:clamp(24px,3.2vw,36px);font-weight:800;line-height:1.25}
+.cta p{color:#c9d5f0;margin-top:12px;font-size:17px}
+.cta .acts{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:26px}
+/* footer */
+footer{background:var(--deep);color:#a9b6d6;font-size:14px}
+footer .wrap{display:grid;gap:18px}
+footer .links{display:flex;flex-wrap:wrap;gap:8px 20px}
+footer .links a{text-decoration:none;color:#dbe4f7}
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="../en.html" aria-label="Postar Mail home"><img src="../icon-256.png" width="34" height="34" alt="">Postar Mail</a>
+    <nav aria-label="Main menu">
+      <a href="../en.html#who">Who it's for</a><a href="../en.html#features">Features</a><a href="../board.html">Project board</a><a href="./" aria-current="page">Blog</a><a href="../en.html#privacy">Privacy</a><a href="../en.html#pricing">Pricing</a><a href="../en.html#faq">FAQ</a>
+      <a href="../index.html" lang="ko" hreflang="ko">한국어</a>
+      <a class="cta" href="https://apps.microsoft.com/detail/9N74F9C9SFRS">Get it from Microsoft Store</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<article>
+<section class="ahero">
+  <div class="wrap">
+    <nav class="crumb" aria-label="Breadcrumb">
+      <a href="../en.html">Home</a><span aria-hidden="true">›</span><a href="./">Blog</a><span aria-hidden="true">›</span><span aria-current="page">Local-first POP3 mail client for Windows</span>
+    </nav>
+    <ul class="tags" aria-label="Topics"><li>Local-first</li><li>POP3</li><li>Windows 10 · 11</li><li>New Outlook alternative</li></ul>
+    <h1>Local-first POP3 mail client for Windows — Postar</h1>
+    <p class="sub">Gmail ends POP imports on the web in January 2027, and New Outlook keeps your accounts in step with Microsoft's service. Postar is a POP3/SMTP desktop client that downloads your mail and keeps it on your own PC.</p>
+    <p class="artmeta"><span>Published <time datetime="2027-01-01">January 1, 2027</time></span><span>Postar</span><span>About 8 min read</span></p>
+  </div>
+</section>
+
+<div class="art">
+  <div class="wrap prose">
+    <figure class="lead">
+      <img src="../inbox.webp" width="1600" height="880" alt="Postar Mail inbox: folders on the left, the message list in the middle and the selected conversation on the right">
+    </figure>
+
+    <p>If your mail lives on a <b>hosted POP3 mailbox</b> — a company address on cafe24 or mailnara-style hosting, a school account, a small provider — you have probably met the same walls: the quota is small, webmail search is slow, and the big desktop clients no longer treat POP3 as a first-class way to read mail.</p>
+    <ul>
+      <li>The mailbox fills up, and the host sells extra space by the gigabyte, every month</li>
+      <li>Some hosts (cafe24, for example) do not offer IMAP at all — POP3 is the only way in</li>
+      <li>New Outlook is built as a web-based app, not a local POP3 mail store</li>
+      <li>Gmail stops pulling mail from other accounts over POP on the web in January 2027</li>
+    </ul>
+    <p>This post introduces <b>Postar</b>, a POP3/SMTP mail client for Windows 10 and 11 that keeps mail on your PC — and explains what changed in version 1.0.1, how the optional AI works with your own key, and where the app honestly does not fit.</p>
+    <p class="callout">Note: Postar is the app we make. This is the official Postar blog, so read this as the developer's introduction to the app rather than a neutral review.</p>
+
+    <h2 id="s1"><span class="num" aria-hidden="true">1</span>Why local-first POP3 still matters in 2027</h2>
+    <p><b>Gmail.</b> Google's help page on third-party account support (last updated December 16, 2026) says that in January 2027 Gmail on the web stops &ldquo;Check mail from other accounts (POP)&rdquo; and ends Gmailify. Just as important is what stays the same: you can still read Gmail in other mail apps over IMAP or POP, &ldquo;Send as&rdquo; for other addresses remains supported, the Gmail app on Android and iOS still adds other accounts, and messages already imported into Gmail stay where they are. What ends is Gmail's web inbox acting as the collector for your other POP3 accounts.</p>
+    <p><b>New Outlook.</b> New Outlook for Windows is a web-based app that syncs accounts through Microsoft's service rather than keeping a local data file; users also report setup trouble with older POP servers. Classic Outlook still handles POP3 the old way, but it comes with a Microsoft 365 or Office licence, and Microsoft says classic Outlook is supported until at least 2029. If what you want is POP3 mail sitting in a file on your own disk, the list of tools that do exactly that is getting shorter, not longer.</p>
+    <p><b>Hosted mailboxes.</b> Hosting mail like cafe24's webmail is POP3/SMTP only and priced by quota; extra space is a monthly add-on. Downloading mail over POP3 and keeping it on the PC is the old, boring answer that still works — and it is the case Postar was built for.</p>
+
+    <h2 id="s2"><span class="num" aria-hidden="true">2</span>What &ldquo;local-first&rdquo; means in practice</h2>
+    <p>Postar talks <b>POP3 for receiving and SMTP for sending</b>, and stores what it downloads on your PC's disk. Nothing of yours is held by the publisher.</p>
+    <ul>
+      <li><b>Your disk, not someone's server.</b> Downloaded mail and attachments stay on your computer. QASolution, the publisher, keeps no copy and runs no mail server behind the app.</li>
+      <li><b>Clear the server when you want to.</b> Turn off &ldquo;Leave a copy on the server&rdquo; in account settings and downloaded mail is cleared from the server, so a small quota lasts far longer.</li>
+      <li class="minor">(Until you have a backup, leave the copy on the server — and keep regular backups off the PC.)</li>
+      <li><b>No ads, no tracking.</b> No ads, no usage statistics and no analytics tools. Updates come only through the Microsoft Store.</li>
+      <li><b>Windows encryption.</b> Your mail password and AI key are kept on your PC with Windows encryption. An app lock can ask for a password when the app opens.</li>
+      <li><b>One-file backup.</b> Back up all your mail to a single file in Settings → Backup &amp; Restore, and restore it on a new PC.</li>
+    </ul>
+    <p>How POP storage and backups work is covered in the official guide → <a href="../mail-backup.html#en">Mail storage &amp; backup guide</a></p>
+
+    <h2 id="s3"><span class="num" aria-hidden="true">3</span>The free tier (₩0): the whole POP3 client</h2>
+    <p>Postar is a free download from the Microsoft Store. The free tier is not a trial in disguise — it is the client:</p>
+    <ul>
+      <li><b>POP3 receive · SMTP send · reply · forward · attachments</b></li>
+      <li><b>Conversation view</b>: replies are grouped into one thread with the latest three expanded</li>
+      <li><b>Search every folder at once</b>: sender, subject or body, with matches highlighted</li>
+      <li><b>Inbox lanes</b>: Needs reply · To me · Cc · Notifications</li>
+      <li><b>Dashboard</b>: mail to check, this week's events and your to-dos on one screen</li>
+      <li><b>Folders, rules, favorites, flags</b></li>
+      <li><b>Outlook .pst import</b>: up to 1,000 messages on the free tier</li>
+      <li><b>Backup and restore, app lock, light and dark themes</b></li>
+      <li><b>Project boards</b>: 3 (now live in v1.0.1)</li>
+      <li><b>English and Korean interface</b> (follows your Windows language)</li>
+    </ul>
+    <p class="callout">On the free tier, AI shows a preview screen only — connecting AI needs Postar Pro. The screenshots on this page show the Korean interface; the app switches to English with your Windows language.</p>
+    <figure>
+      <img src="../search.webp" width="1600" height="880" loading="lazy" alt="Search results across all folders in Postar Mail, with the matching words highlighted">
+      <figcaption>One search covers every folder — sender, subject and body — with matches highlighted.</figcaption>
+    </figure>
+
+    <h2 id="s4"><span class="num" aria-hidden="true">4</span>Pro and the AI that runs on your own key (BYOK)</h2>
+    <p>After you install, <b>every Pro feature is free for 14 days</b>. When the trial ends, your mail stays where it is and the free features keep working.</p>
+    <p>The Pro headline is AI — and it is built the quiet way:</p>
+    <ul>
+      <li><b>Summarize a long thread in three lines</b>, translate between Korean and English, or ask a question about the conversation, with one click.</li>
+      <li><b>Turn action items into tasks and calendar events.</b></li>
+      <li><b>Bring your own key (BYOK)</b>: AI connects directly with your own API key from groq.com. Postar takes no cut of AI usage, and your key is stored encrypted on your PC.</li>
+      <li><b>Only when you click</b>: part of a message goes to the AI service you connected only when you press Summarize. Attachments are never sent, and email addresses, phone numbers and links are masked first.</li>
+    </ul>
+    <p>It takes a few minutes and no coding, even if you have never signed up for an API before → <a href="../groq-key.html#en">Groq free key guide</a></p>
+    <p class="callout"><b>Coming soon</b> · Gemini, GPT and Claude API keys. For in-house AI setup and integration at a company: <a href="mailto:qasolution.main@gmail.com?subject=Postar%20enterprise%20AI%20inquiry">contact us</a>.</p>
+    <p>Pro also adds the parts that make the client bigger: 4-level folders, unlimited rules, unlimited .pst import, multiple signatures, AI notes, projects and tasks, calendar sync (Naver Calendar two-way; Google Calendar read-only via iCal for now), and unlimited project boards.</p>
+    <figure>
+      <img src="../ai.webp" width="1600" height="880" loading="lazy" alt="Mail with the AI summary card open in Postar Mail">
+      <figcaption>A long thread summarized in three lines, with action items that can go straight to tasks and the calendar. (Pro, with your own Groq key.)</figcaption>
+    </figure>
+
+    <h2 id="s5"><span class="num" aria-hidden="true">5</span>Moving from Outlook: import your .pst backups</h2>
+    <p>If you are leaving an old Outlook install behind, Postar can bring in the <b>Outlook .pst files you already have</b>: choose the backup in Settings and it imports as it is — <b>up to 1,000 messages free, unlimited with Pro</b>. Old mail then sits in the same app as new mail, so conversation view and search across all folders work on it too.</p>
+    <p>Switching PCs is the same idea: save everything to a backup file in Settings → Backup &amp; Restore, then restore it in Postar on the new computer. Pro purchases follow your Microsoft account.</p>
+
+    <h2 id="s6"><span class="num" aria-hidden="true">6</span>v1.0.1: project boards that run over email</h2>
+    <p>Version 1.0.1 has been live in the Microsoft Store since December 29, 2026, and it adds <b>project boards</b> — a small team board that runs on your existing company mail, with no extra server and no sign-up.</p>
+    <ul>
+      <li><b>Posts, comments and replies travel as email.</b> Postar users see them in a board view; people who do not use Postar get each post as a normal email and simply reply — their reply becomes a comment under the same post.</li>
+      <li><b>Threaded comments, private comments</b> sent to one member only, <b>attachments</b> up to 15 MB per post, <b>due period and D-day</b>, <b>flag priorities</b> and <b>reactions</b> between Postar members.</li>
+      <li><b>AI summary</b> of a post, its comments or the whole board, sorted into decisions, issues and to-dos (Pro, with your own AI key).</li>
+      <li><b>Free: 3 boards</b> (created or joined, combined). <b>Pro: unlimited.</b></li>
+      <li>When you leave a board, each thread can be kept as one email in Project (archived), or its mail moved to the trash.</li>
+    </ul>
+    <figure>
+      <img src="../board-mail.webp" width="1456" height="642" loading="lazy" alt="A project board post as it arrives in an ordinary mail app, with a note that replying to the mail adds a comment">
+      <figcaption>What a board post looks like in an ordinary mail app: people without Postar get each post by email and simply reply — the reply lands as a comment under the same post.</figcaption>
+    </figure>
+    <p>The board's own page explains how it works (in Korean) → <a href="../board.html">Postar project board</a></p>
+
+    <h3 id="price">Pricing at a glance</h3>
+    <div class="tablewrap">
+      <table class="tbl">
+        <caption>Postar pricing — Free, Postar Pro Lifetime, Postar Pro Annual</caption>
+        <colgroup><col style="width:27%"><col style="width:25%"><col style="width:48%"></colgroup>
+        <thead><tr><th scope="col">Plan</th><th scope="col">Price</th><th scope="col">Notes</th></tr></thead>
+        <tbody>
+          <tr><th scope="row" data-label="Plan">Free</th><td data-label="Price"><b>₩0</b></td><td data-label="Notes">Core POP3 mail features, all free (AI shows a preview screen only) · 3 project boards</td></tr>
+          <tr class="hl"><th scope="row" data-label="Plan">Postar Pro Lifetime <span class="sale">Launch sale</span></th><td data-label="Price"><s>₩59,900</s> <b>₩39,400</b></td><td data-label="Notes">Launch price in Korea <b>until March 31, 2027</b>, then ₩59,900 · one-time purchase (VAT included)</td></tr>
+          <tr><th scope="row" data-label="Plan">Postar Pro Annual</th><td data-label="Price"><b>₩19,900</b> a year</td><td data-label="Notes">Renews automatically each year · cancel anytime in your Microsoft account</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="fine">*Prices shown are for the Korean Microsoft Store. Postar Pro is bought inside the app through Microsoft Store, which shows the price in your local currency. After you install, every Pro feature is free for 14 days; AI usage is billed by Groq under its own terms, and Postar charges nothing extra.</p>
+
+    <h2 id="s7"><span class="num" aria-hidden="true">7</span>What works, what doesn't, and how to start</h2>
+    <p><b>Works:</b> any account with POP3 (receive) and SMTP (send). For Gmail and the major Korean providers — Naver, Daum, Kakao, Nate — server settings fill in automatically from your address. For Gmail, turn on POP in Gmail settings → Forwarding and POP/IMAP, turn on 2-Step Verification in your Google Account, then create an app password and enter it as the password in Postar.</p>
+    <p class="callout"><b>Not supported — please check before you download:</b> IMAP-only and Exchange accounts (Postar is POP3/SMTP only); macOS, iOS or Android (Windows 10 and 11 only). Naver Calendar connects two-way with an application password; Google Calendar is currently a read-focused connection via the secret iCal address, and an official two-way Google connection is coming in a future update.</p>
+    <p>Windows 10 · 11. Download Postar Mail free from the Microsoft Store, and try every Pro feature free for 14 days.</p>
+
+    <h2 id="download">Download &amp; guides</h2>
+    <div class="guides">
+      <a href="../mail-backup.html#en"><b>Mail storage &amp; backup guide →</b><span>“Leave a copy on the server” and keeping backups off your PC</span></a>
+      <a href="../calendar.html#en"><b>Calendar guide →</b><span>Naver Calendar two-way sync, Google Calendar via iCal</span></a>
+      <a href="../groq-key.html#en"><b>Groq key guide →</b><span>Get a free API key and connect it for AI summary and translation</span></a>
+      <a href="../board.html"><b>Project board guide →</b><span>How boards run over email (page in Korean)</span></a>
+    </div>
+    <p>Official site <a href="../en.html">www.postar.kr/en.html</a> · <a href="../index.html" lang="ko" hreflang="ko">한국어 홈페이지</a> · Microsoft Store <a href="https://apps.microsoft.com/detail/9N74F9C9SFRS">Get Postar Mail</a> · Contact <a href="mailto:qasolution.main@gmail.com">qasolution.main@gmail.com</a></p>
+
+  </div>
+  <div class="wrap">
+    <div class="backrow">
+      <ul class="tagl" aria-label="Tags"><li>#POP3</li><li>#WindowsMail</li><li>#NewOutlookAlternative</li><li>#LocalFirst</li><li>#PSTImport</li><li>#BYOK</li><li>#ProjectBoard</li><li>#Postar</li></ul>
+      <a class="back" href="./">← Back to blog</a>
+    </div>
+  </div>
+</div>
+</article>
+
+<section class="cta">
+  <div class="wrap">
+    <h2>Free to download, and 14 days of Pro after you install</h2>
+    <p>Windows 10 · 11. Get Postar Mail from Microsoft Store and keep your mail on your own PC.</p>
+    <div class="acts">
+      <a class="btn store" href="https://apps.microsoft.com/detail/9N74F9C9SFRS"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#f25022" d="M2 2h9.5v9.5H2z"/><path fill="#7fba00" d="M12.5 2H22v9.5h-9.5z"/><path fill="#00a4ef" d="M2 12.5h9.5V22H2z"/><path fill="#ffb900" d="M12.5 12.5H22V22h-9.5z"/></svg>Get it free from Microsoft Store</a>
+      <a class="btn ghost" href="./">More posts</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band" style="padding-block:40px">
+  <div class="wrap">
+    <div class="links"><a href="../privacy.html">Privacy policy</a><a href="../calendar.html#en">Calendar guide</a><a href="../mail-backup.html#en">Mail backup guide</a><a href="../groq-key.html#en">Groq key guide</a><a href="./">Blog</a><a href="mailto:qasolution.main@gmail.com">Support qasolution.main@gmail.com</a><a href="https://apps.microsoft.com/detail/9N74F9C9SFRS">Microsoft Store</a><a href="../index.html" lang="ko">한국어</a></div>
+    <p>Microsoft, Windows and Outlook are trademarks of Microsoft Corporation; Gmail and Google of Google LLC; Naver of NAVER Corp.; Groq of Groq, Inc.; Gemini of Google LLC; GPT of OpenAI; Claude of Anthropic PBC.</p>
+    <p>ⓒ 2026 QASolution. All rights reserved.</p>
+  </div>
+</footer>
+</body>
+</html>
